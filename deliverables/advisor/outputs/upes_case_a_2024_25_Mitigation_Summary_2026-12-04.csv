@@ -1,0 +1,12 @@
+source,scope,baseline_tco2e,best_measure_id,best_measure_name,avoided_low,avoided_central,avoided_high,residual_central
+electricity,2,4570.3,A-02,Green Tariff / Open-Access Renewable PPA,3171.79,4296.08,4450.33,274.22
+lpg,1,298.5,A-05,Hostel Solar Thermal Water Heating & PPA-Backed Induction,70.15,179.1,235.81,119.4
+diesel,1,0.0,A-06,Solar-BESS Peak Shaving & DG Runtime Displacement,0.0,0.0,0.0,0.0
+refrigerants,1,8.8,A-04a,HVAC Refrigerant Leak Detection & Preventative Repair,3.87,5.94,7.3,2.86
+vehicles,1,23.5,A-07a,Campus-Owned Vehicle Fleet Electrification,7.05,16.45,21.15,7.05
+fire_suppression,1,2.7,NONE (unquantified),No quantified measure available,0,0,0,2.7
+commuting,3,1829.8,A-07b,"Electric Commuter Shuttle, Carpool & Active-Mode Shift",365.96,914.9,1189.37,914.9
+food,3,604.6,A-09,Low-Carbon Plant-Forward Canteen Menu & Zero-Waste Procurement,90.69,211.61,302.3,392.99
+waste,3,33.9,A-08b,"Organic Waste Composting, Recycling & Landfill Methane Avoidance",13.56,20.34,27.12,13.56
+business_travel,3,35.7,A-10,Virtual Conferencing & Rail-First Business Travel Policy,7.14,14.28,21.42,21.42
+capital_goods,3,863.2,NONE (unquantified),No quantified measure available,0,0,0,863.2

@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Mitigation Advisor — UPES Carbon Neutrality</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-alt: #f8fafc;
+    --border: #cbd5e1;
+    --border-soft: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --primary: #0f766e;
+    --primary-strong: #115e59;
+    --accent: #2563eb;
+    --quick: #0284c7;
+    --warn-bg: #fffbeb;
+    --warn-border: #f59e0b;
+    --warn-text: #92400e;
+    --err-bg: #fef2f2;
+    --err-border: #ef4444;
+    --err-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #10b981;
+    --ok-text: #065f46;
+    --grey-bg: #f1f5f9;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+    --canvas-bg: #ffffff;
+    --canvas-grid: #e2e8f0;
+    --canvas-text: #1e293b;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --border: #334155;
+    --border-soft: #1f2937;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --primary: #14b8a6;
+    --primary-strong: #0d9488;
+    --accent: #60a5fa;
+    --quick: #38bdf8;
+    --warn-bg: #2e2006;
+    --warn-border: #d97706;
+    --warn-text: #fcd34d;
+    --err-bg: #2c0b0e;
+    --err-border: #f87171;
+    --err-text: #fecaca;
+    --ok-bg: #052e16;
+    --ok-border: #34d399;
+    --ok-text: #a7f3d0;
+    --grey-bg: #1e293b;
+    --shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    --canvas-bg: #111827;
+    --canvas-grid: #334155;
+    --canvas-text: #e2e8f0;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    font-size: 14px;
+  }
+
+  header.topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: var(--shadow);
+  }
+  .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+  .brand .sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+  .top-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--surface-alt);
+    color: var(--text);
+  }
+  .badge.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+  .badge.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+  .badge.err { background: var(--err-bg); border-color: var(--err-border); color: var(--err-text); }
+  .badge.info { background: rgba(37,99,235,0.12); border-color: var(--accent); color: var(--accent); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(360px, 470px) 1fr;
+    gap: 16px;
+    padding: 16px 20px;
+    max-width: 1680px;
+    margin: 0 auto;
+    align-items: start;
+  }
+  @media (max-width: 1024px) {
+    .layout { grid-template-columns: 1fr; padding: 10px; }
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .input-panel {
+    position: sticky;
+    top: 66px;
+    height: calc(100vh - 82px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0;
+  }
+  .input-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .run-footer {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 10px 12px;
+    flex-shrink: 0;
+    box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.06);
+  }
+  @media (max-width: 1024px) {
+    .input-panel { position: static; height: auto; overflow: visible; }
+    .input-scroll { overflow-y: visible; }
+  }
+  .results-panel { padding: 16px 20px; }
+
+  details.acc-box {
+    border: 1px solid var(--border-soft);
+    background: var(--surface-alt);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  details.acc-box > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--primary);
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    user-select: none;
+    background: var(--surface-alt);
+  }
+  details.acc-box > summary::-webkit-details-marker { display: none; }
+  details.acc-box > summary::before {
+    content: "▸";
+    display: inline-block;
+    margin-right: 6px;
+    transition: transform 0.15s ease;
+    font-size: 0.9rem;
+  }
+  details.acc-box[open] > summary::before { transform: rotate(90deg); }
+  details.acc-box[open] > summary { border-bottom: 1px solid var(--border-soft); }
+  .acc-body { padding: 11px 12px; }
+
+  .edit-table.simple-cols th.adv-col,
+  .edit-table.simple-cols td.adv-col { display: none; }
+
+  .sub-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .sub-tab-btn {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+    border-radius: 999px;
+    background: var(--surface);
+  }
+  .sub-tab-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  .res-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 2px solid var(--border-soft);
+    margin-bottom: 14px;
+    padding-bottom: 0;
+  }
+  .res-tab-btn {
+    border: none;
+    border-bottom: 3px solid transparent;
+    border-radius: 6px 6px 0 0;
+    background: transparent;
+    padding: 8px 14px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: -2px;
+  }
+  .res-tab-btn:hover { color: var(--primary); background: var(--surface-alt); }
+  .res-tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+    background: var(--surface-alt);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .dropdown-wrap { position: relative; display: inline-block; }
+  .dropdown-menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    min-width: 210px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+    padding: 5px;
+    z-index: 40;
+  }
+  .dropdown-menu.open { display: flex; flex-direction: column; gap: 3px; }
+  .dropdown-menu button, .dropdown-menu label.btn-label {
+    width: 100%;
+    justify-content: flex-start;
+    border: none;
+    background: transparent;
+    padding: 7px 10px;
+    font-size: 0.8rem;
+  }
+  .dropdown-menu button:hover, .dropdown-menu label.btn-label:hover {
+    background: var(--surface-alt);
+  }
+
+  .group-box {
+    border: 1px solid var(--border-soft);
+    background: var(--surface-alt);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+  .group-title {
+    margin: 0 0 8px 0;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--primary);
+    font-weight: 700;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  button, .btn-label {
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.15s ease;
+  }
+  button:hover, .btn-label:hover { border-color: var(--primary); color: var(--primary); }
+  button.primary {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  button.primary:hover { background: var(--primary-strong); color: #ffffff; }
+  button.run-big {
+    width: 100%;
+    padding: 11px 16px;
+    font-size: 0.95rem;
+    justify-content: center;
+    letter-spacing: 0.02em;
+  }
+  button.preset-btn.active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+
+  .slider-row { margin-bottom: 10px; }
+  .slider-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 3px;
+    gap: 8px;
+  }
+  .slider-val { color: var(--primary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+  input[type="number"], input[type="text"], select {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 4px 6px;
+    font-size: 0.78rem;
+    font-family: inherit;
+  }
+  select { width: 100%; padding: 6px 8px; }
+
+  .data-table-wrap { overflow-x: auto; margin-top: 6px; }
+  table.edit-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; }
+  table.edit-table th, table.edit-table td {
+    border-bottom: 1px solid var(--border-soft);
+    padding: 4px 3px;
+    text-align: left;
+  }
+  table.edit-table input { width: 100%; min-width: 56px; padding: 3px 4px; font-size: 0.74rem; }
+  table.edit-table tr.row-err { background: var(--err-bg); }
+  .row-err-msg { color: var(--err-text); font-size: 0.72rem; font-weight: 600; padding: 2px 4px; }
+
+  .measure-item {
+    border: 1px solid var(--border-soft);
+    background: var(--surface);
+    border-radius: 6px;
+    padding: 7px 9px;
+    margin-bottom: 6px;
+  }
+  .measure-item.unquant {
+    opacity: 0.68;
+    background: var(--grey-bg);
+    border-style: dashed;
+  }
+  .measure-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .measure-meta { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+  .toggle-wrap { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .stamp-banner {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+  .error-banner {
+    background: var(--err-bg);
+    border: 1px solid var(--err-border);
+    color: var(--err-text);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.84rem;
+    margin-bottom: 14px;
+    font-weight: 600;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .kpi-card {
+    background: var(--surface-alt);
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .kpi-label { font-size: 0.73rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; }
+  .kpi-val { font-size: 1.32rem; font-weight: 700; margin: 3px 0; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 0.72rem; color: var(--text-muted); }
+
+  .class-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .class-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: var(--surface-alt);
+  }
+  .class-box h4 { margin: 0 0 6px 0; font-size: 0.84rem; }
+
+  .side-by-side {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 700px) { .side-by-side { grid-template-columns: 1fr; } }
+
+  section.res-sec { margin-bottom: 22px; }
+  section.res-sec h2 {
+    font-size: 1rem;
+    margin: 0 0 8px 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border-soft);
+    color: var(--primary);
+  }
+
+  table.rep-table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+  table.rep-table th, table.rep-table td {
+    border: 1px solid var(--border-soft);
+    padding: 6px 8px;
+    text-align: left;
+  }
+  table.rep-table th { background: var(--surface-alt); font-weight: 700; font-size: 0.76rem; }
+  table.rep-table td.num, table.rep-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.rep-table tr.total-row { background: var(--surface-alt); font-weight: 700; }
+
+  .chart-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: 8px;
+    padding: 8px;
+    background: var(--canvas-bg);
+  }
+  canvas#waterfallCanvas { display: block; width: 100%; height: auto; max-width: 980px; margin: 0 auto; }
+
+  .plain-box {
+    background: var(--surface-alt);
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+  }
+  .mc-note { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 6px; font-style: italic; }
+
+  @media print {
+    header.topbar, .input-panel, .toolbar, .res-tabs, .dropdown-wrap, .no-print { display: none !important; }
+    .tab-panel { display: block !important; }
+    body { background: #ffffff !important; color: #000000 !important; }
+    .layout { display: block !important; padding: 0 !important; }
+    .results-panel { border: none !important; box-shadow: none !important; padding: 0 !important; }
+    section.res-sec { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <h1>Campus Mitigation Advisor</h1>
+    <div class="sub">Rule-Based Sequential Decarbonisation &amp; Neutrality Engine (UPES Case A + Custom CSV)</div>
+  </div>
+  <div class="top-badges">
+    <span class="badge info" id="backendStatusBadge">Checking backend...</span>
+    <button id="themeToggle" type="button" title="Switch light and dark theme">Dark Mode</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- LEFT INPUT PANEL -->
+  <aside class="panel input-panel" aria-label="Inputs">
+    <div class="input-scroll">
+
+      <details class="acc-box" id="accData">
+        <summary>
+          <span>1. Campus Emissions Data</span>
+          <span id="totalMatchBadge" class="badge ok">Match: 0.00%</span>
+        </summary>
+        <div class="acc-body">
+          <div class="btn-row">
+            <label class="btn-label" for="csvFileInput">Load CSV</label>
+            <input id="csvFileInput" type="file" accept=".csv" style="display:none;">
+            <button id="resetCaseABtn" type="button">Reset to UPES Case A</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;font-size:0.76rem;">
+            <label>Dataset Name<br><input id="metaDataset" type="text" style="width:100%;" value="UPES_CaseA_FY2024_25"></label>
+            <label>Reporting Year<br><input id="metaYear" type="text" style="width:100%;" value="FY2024-25"></label>
+            <label>Stated Total (tCO2e)<br><input id="metaStatedTotal" type="number" step="0.01" style="width:100%;" value="8271.00"></label>
+            <label>Headcount (people)<br><input id="metaHeadcount" type="number" step="1" style="width:100%;" value="18638"></label>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+            <div style="font-size:0.74rem;color:var(--text-muted);" id="liveTotalBar">
+              Rebuilt: <strong>8,271.00</strong> vs Stated: <strong>8,271.00</strong> tCO2e
+            </div>
+            <label style="font-size:0.72rem;display:inline-flex;align-items:center;gap:4px;cursor:pointer;">
+              <input id="advColsToggle" type="checkbox"> Edit Amount / EF / Units
+            </label>
+          </div>
+          <div class="data-table-wrap">
+            <table class="edit-table simple-cols" id="linesTable">
+              <thead>
+                <tr>
+                  <th>Source (Scope)</th>
+                  <th class="adv-col">Amount</th>
+                  <th class="adv-col">Unit</th>
+                  <th class="adv-col">EF</th>
+                  <th class="adv-col">EF Unit</th>
+                  <th>tCO2e</th>
+                </tr>
+              </thead>
+              <tbody id="linesTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc-box" id="accSettings" open>
+        <summary>
+          <span>2. Scenario Settings &amp; Presets</span>
+          <span class="badge" id="presetBadge">Everything quantified</span>
+        </summary>
+        <div class="acc-body">
+          <div style="font-size:0.74rem;font-weight:700;color:var(--text-muted);margin-bottom:5px;text-transform:uppercase;">Quick Presets</div>
+          <div class="btn-row" id="presetBtnGroup" style="margin-bottom:10px;">
+            <button type="button" class="preset-btn" data-preset="quick">Quick wins</button>
+            <button type="button" class="preset-btn" data-preset="quick_med">Quick + med</button>
+            <button type="button" class="preset-btn active" data-preset="all_quant">All quantified</button>
+            <button type="button" class="preset-btn" data-preset="no_ppa">No green PPA</button>
+            <button type="button" class="preset-btn" data-preset="custom">Custom</button>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Grid Emission Factor (CEA, UNVERIFIED)</span></div>
+            <select id="gridEfSelect">
+              <option value="0.710">0.710 tCO2e/MWh — UNVERIFIED (v21 lower bound)</option>
+              <option value="0.727">0.727 tCO2e/MWh — UNVERIFIED (CEA v20.0 weighted avg)</option>
+              <option value="0.823">0.823 tCO2e/MWh — UNVERIFIED (Energy Audit CEA v19)</option>
+              <option value="0.9185" selected>0.9185 tCO2e/MWh — UNVERIFIED (UPES Report implied 4570.3/4975.9)</option>
+              <option value="0.919">0.919 tCO2e/MWh — UNVERIFIED (UPES Report nominal v19 cross-border)</option>
+            </select>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Electricity Accounting Basis</span></div>
+            <select id="acctBasisSelect">
+              <option value="market" selected>Market-Based (Green PPA A-02 active)</option>
+              <option value="location">Location-Based (Green PPA A-02 = 0 credit)</option>
+            </select>
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Target Year</span><span class="slider-val" id="targetYearVal">2045</span></div>
+            <input id="targetYearSlider" type="range" min="2025" max="2060" step="1" value="2045">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Share Attributed to Bidholi (100% = both)</span><span class="slider-val" id="bidholiShareVal">100%</span></div>
+            <input id="bidholiShareSlider" type="range" min="40" max="100" step="5" value="100">
+          </div>
+          <div class="slider-row">
+            <div class="slider-head"><span>Annual Headcount Growth Rate</span><span class="slider-val" id="growthVal">0.0%/yr</span></div>
+            <input id="growthSlider" type="range" min="0.0" max="3.0" step="0.5" value="0.0">
+          </div>
+          <div class="slider-row" style="margin-bottom:0;">
+            <div class="slider-head"><span>Land Available for Planting (ha)</span><span class="slider-val" id="landVal">0.626 ha</span></div>
+            <input id="landSlider" type="range" min="0" max="17.0" step="0.05" value="0.62645">
+            <div style="margin-top:4px;display:flex;gap:6px;align-items:center;font-size:0.72rem;color:var(--text-muted);">
+              <span>Exact ha:</span>
+              <input id="landExactInput" type="number" min="0" max="50" step="0.00001" value="0.62645" style="width:90px;">
+              <span>(0.62645 default)</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc-box" id="accMeasures">
+        <summary>
+          <span>3. Mitigation Measures (24)</span>
+          <span style="font-size:0.7rem;color:var(--text-muted);font-weight:600;text-transform:none;">Hover for source</span>
+        </summary>
+        <div class="acc-body">
+          <div class="sub-tabs" id="measureFilterTabs">
+            <button type="button" class="sub-tab-btn active" data-mtab="A">Class A (13)</button>
+            <button type="button" class="sub-tab-btn" data-mtab="B">Class B · 0 Credit (5)</button>
+            <button type="button" class="sub-tab-btn" data-mtab="C">Class C · Sinks (1)</button>
+            <button type="button" class="sub-tab-btn" data-mtab="UNQ">Unquantified (5)</button>
+          </div>
+          <div id="measuresContainer"></div>
+        </div>
+      </details>
+
+    </div>
+    <div class="run-footer">
+      <button id="runBigBtn" class="primary run-big" type="button">Run &amp; Update Report</button>
+      <div id="runStatusNote" style="font-size:0.73rem;color:var(--text-muted);text-align:center;margin-top:5px;">Ready.</div>
+    </div>
+  </aside>
+
+  <!-- RIGHT RESULTS PANEL -->
+  <section class="panel results-panel" aria-label="Results">
+    <div class="toolbar">
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <span style="font-weight:700;font-size:0.95rem;" id="reportTitleLine">Mitigation &amp; Net-Zero Report</span>
+        <span style="font-size:0.73rem;color:var(--text-muted);" id="topBoundaryBadge">Provisional, institution-wide basis</span>
+      </div>
+      <div class="btn-row" style="margin:0;">
+        <button id="printBtn" type="button">Print</button>
+        <div class="dropdown-wrap">
+          <button id="exportMenuBtn" type="button">Export ▾</button>
+          <div class="dropdown-menu" id="exportDropdown">
+            <button id="dlReportBtn" type="button">Download Report (.html)</button>
+            <button id="dlCsvBtn" type="button">Download Results (.csv)</button>
+            <button id="dlJsonBtn" type="button">Download Data (.json)</button>
+          </div>
+        </div>
+        <div class="dropdown-wrap">
+          <button id="scenarioMenuBtn" type="button">Scenario ▾</button>
+          <div class="dropdown-menu" id="scenarioDropdown">
+            <button id="saveScenarioBtn" type="button">Save Scenario (.json)</button>
+            <label class="btn-label" for="loadScenarioInput">Load Scenario (.json)</label>
+            <input id="loadScenarioInput" type="file" accept=".json" style="display:none;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stamp-banner" id="reportStampBanner">
+      STAMP: Potential pathways, not UPES commitments | <span id="stampBoundaryText">Provisional, institution-wide basis (100% = Bidholi + Kandoli)</span> | Grid EFs: UNVERIFIED | Generated <span id="stampDateText"></span>
+    </div>
+
+    <div id="validationErrorBanner" class="error-banner" style="display:none;"></div>
+
+    <div id="resultsContent">
+      <nav class="res-tabs" aria-label="Report sections">
+        <button type="button" class="res-tab-btn active" data-rtab="overview" id="tabBtnOverview">1. Overview &amp; Waterfall</button>
+        <button type="button" class="res-tab-btn" data-rtab="plan" id="tabBtnPlan">2. Action Plan &amp; Tables</button>
+        <button type="button" class="res-tab-btn" data-rtab="uncertainty" id="tabBtnMc">3. Monte Carlo &amp; Grid EFs</button>
+      </nav>
+
+      <!-- TAB 1: OVERVIEW -->
+      <div class="tab-panel active" id="tabPanelOverview">
+        <section class="res-sec" id="sec1">
+          <h2>Summary Report (Baseline, Avoided Cuts, Gap &amp; Segregated Classes)</h2>
+          <div class="kpi-grid" id="kpiGrid"></div>
+          <div class="side-by-side" id="basisCompareBox"></div>
+          <div class="class-grid" id="classBlocks"></div>
+        </section>
+
+        <section class="res-sec" id="sec2">
+          <h2>Mitigation Waterfall Chart (Baseline &rarr; Class A &rarr; Class C &rarr; External Removal Need)</h2>
+          <div class="chart-wrap">
+            <canvas id="waterfallCanvas" width="960" height="440"></canvas>
+          </div>
+        </section>
+
+        <section class="res-sec" id="sec8">
+          <h2>Plain-Language Summary (Generated Strictly from Computed Numbers)</h2>
+          <div class="plain-box" id="plainExplanation"></div>
+        </section>
+      </div>
+
+      <!-- TAB 2: ACTION PLAN & TABLES -->
+      <div class="tab-panel" id="tabPanelPlan">
+        <section class="res-sec" id="sec3">
+          <h2>Source-Line Mitigation Summary (Sequential on Remaining Line Emissions)</h2>
+          <div style="overflow-x:auto;"><table class="rep-table" id="sourceLineTable"></table></div>
+        </section>
+
+        <section class="res-sec" id="sec4">
+          <h2>Ordered Action Plan (Quantified Ranks, Class B MRV, Class C &amp; Unquantified)</h2>
+          <div style="overflow-x:auto;"><table class="rep-table" id="actionPlanTable"></table></div>
+        </section>
+
+        <section class="res-sec" id="sec5">
+          <h2>Implementation Time Packages (Cumulative Sequential Rollout)</h2>
+          <div style="overflow-x:auto;"><table class="rep-table" id="packagesTable"></table></div>
+        </section>
+      </div>
+
+      <!-- TAB 3: MONTE CARLO & GRID EF -->
+      <div class="tab-panel" id="tabPanelMc">
+        <section class="res-sec" id="sec6">
+          <h2>Monte Carlo Uncertainty (1,000 Draws, Fixed Seed 20261204)</h2>
+          <div class="mc-note" id="mcProgressNote">Ready.</div>
+          <div style="overflow-x:auto;"><table class="rep-table" id="mcTable"></table></div>
+        </section>
+
+        <section class="res-sec" id="sec7">
+          <h2>Grid Emission Factor Sensitivity (All Five UNVERIFIED Candidates)</h2>
+          <div style="overflow-x:auto;"><table class="rep-table" id="efSensTable"></table></div>
+        </section>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+// =========================================================================
+// EMBEDDED DATA & RULES (EXACT PORT FROM mitigation_catalogue.csv & .py)
+// =========================================================================
+const EF_IMPLIED = 4570.30 / 4975.9; // 0.9184871078598846 (4,570.30 / 4,975.9 MWh)
+const GRID_EF_OPTIONS = [
+  { key: "0.710", label: "0.710 [UNVERIFIED — v21 lower bound]", val: 0.710 },
+  { key: "0.727", label: "0.727 [UNVERIFIED — CEA v20.0]", val: 0.727 },
+  { key: "0.823", label: "0.823 [UNVERIFIED — Audit CEA v19]", val: 0.823 },
+  { key: "0.9185", label: "0.9185_implied [UNVERIFIED — Report 4570.3/4975.9]", val: EF_IMPLIED },
+  { key: "0.919", label: "0.919 [UNVERIFIED — Report nominal v19]", val: 0.919 }
+];
+
+const UPES_CASE_A_LINES = [
+  { source: "electricity", scope: 2, amount: 4975900.0, unit: "kWh", ef: EF_IMPLIED / 1000.0, ef_unit: "tCO2e/kWh", ef_source: "UPES-GHG-Report 2024-25.pdf pp.14,32 (0.9185 implied)", tco2e: 4570.30 },
+  { source: "lpg", scope: 1, amount: 100167.79, unit: "kg_implied", ef: 0.00298, ef_unit: "tCO2e/kg", ef_source: "UPES-GHG-Report 2024-25.pdf pp.12,32 (GHG Platform India 2019)", tco2e: 298.50 },
+  { source: "diesel", scope: 1, amount: 0.0, unit: "L", ef: 0.00266, ef_unit: "tCO2e/L", ef_source: "UPES-GHG-Report omits DG sets (0 reported vs Audit 124,100 L)", tco2e: 0.00 },
+  { source: "refrigerants", scope: 1, amount: 11.41, unit: "kg_HFC32_eq", ef: 0.771, ef_unit: "tCO2e/kg", ef_source: "UPES-GHG-Report 2024-25.pdf pp.11,32 (IPCC AR6 HFC-32 GWP=771)", tco2e: 8.80 },
+  { source: "vehicles", scope: 1, amount: 23.50, unit: "tCO2e_rep", ef: 1.0, ef_unit: "tCO2e/tCO2e", ef_source: "UPES-GHG-Report 2024-25.pdf pp.12,32 (GLEC v3.01 WTW)", tco2e: 23.50 },
+  { source: "fire_suppression", scope: 1, amount: 2.70, unit: "tCO2e_rep", ef: 1.0, ef_unit: "tCO2e/tCO2e", ef_source: "UPES-GHG-Report 2024-25.pdf pp.11,32 (HCFC-123 / FK-5-1-12)", tco2e: 2.70 },
+  { source: "commuting", scope: 3, amount: 1829.80, unit: "tCO2e_rep", ef: 1.0, ef_unit: "tCO2e/tCO2e", ef_source: "UPES-GHG-Report 2024-25.pdf pp.15,33 (Emp 809.6 + Stu 1,020.2)", tco2e: 1829.80 },
+  { source: "food", scope: 3, amount: 604.60, unit: "tCO2e_rep", ef: 1.0, ef_unit: "tCO2e/tCO2e", ef_source: "UPES-GHG-Report 2024-25.pdf pp.15,34 (EAI 2023)", tco2e: 604.60 },
+  { source: "waste", scope: 3, amount: 33.90, unit: "tCO2e_rep", ef: 1.0, ef_unit: "tCO2e/tCO2e", ef_source: "UPES-GHG-Report 2024-25.pdf pp.15,34 (incl. 0.1 table rounding)", tco2e: 33.90 },
+  { source: "business_travel", scope: 3, amount: 35.70, unit: "tCO2e_rep", ef: 1.0, ef_unit: "tCO2e/tCO2e", ef_source: "UPES-GHG-Report 2024-25.pdf pp.15,33 (Road business travel)", tco2e: 35.70 },
+  { source: "capital_goods", scope: 3, amount: 863.20, unit: "tCO2e_rep", ef: 1.0, ef_unit: "tCO2e/tCO2e", ef_source: "UPES-GHG-Report 2024-25.pdf pp.15,33 (US EPA v1.3)", tco2e: 863.20 }
+];
+
+// Exact 24-row catalogue from deliverables/advisor/mitigation_catalogue.csv
+const CATALOGUE = [
+  { id:"A-03", name:"HVAC Chiller Opt, VFDs, BLDC Fans, LEDs & BMS", cls:"A", line:"electricity", seq:1, low:0.10, central:0.20, high:0.25, limit:1.00, lead:0.75, tier:"Quick_Win", status:"ASSUMPTION_BOUNDED", source:"T3_Intervention_Catalogue.md §2 & Params_Scenarios.csv (A03) [ASSUMPTION]", how:"Replace legacy fluorescent lights with LEDs, retrofit AHU/pump motors with VFDs, upgrade ceiling fans to BLDC, optimize chiller setpoints via BMS.", data:"Building connected-load audit, chilled-water delta-T logs & operating hours (REQ-02)" },
+  { id:"A-01", name:"Rooftop & Carport Solar PV Expansion", cls:"A", line:"electricity", seq:2, low:0.15, central:0.25, high:0.30, limit:1.00, lead:1.50, tier:"Medium", status:"ASSUMPTION_BOUNDED", source:"T3_Intervention_Catalogue.md §2 & Params_Scenarios.csv (A01) [ASSUMPTION]", how:"Install grid-tied rooftop and parking-carport solar PV arrays behind existing campus utility meters.", data:"Structural roof load survey, usable unshaded roof m2 (REQ-05) & UPCL net-metering limit" },
+  { id:"A-02", name:"Green Tariff / Open-Access Renewable PPA", cls:"A", line:"electricity", seq:3, low:0.60, central:0.90, high:0.95, limit:1.00, lead:2.00, tier:"Medium", status:"ASSUMPTION_BOUNDED", source:"T3_Intervention_Catalogue.md §2 & Params_Scenarios.csv (A02) [POLICY-DEPENDENT]", how:"Execute open-access solar/wind PPA or UPCL green-tariff procurement for remaining grid electricity demand after behind-the-meter PV.", data:"UPCL contract demand MW, UERC open-access banking rules & Bidholi vs Kandoli meter IDs (REQ-01c, REQ-02a)" },
+  { id:"A-04a", name:"HVAC Refrigerant Leak Detection & Preventative Repair", cls:"A", line:"refrigerants", seq:1, low:0.20, central:0.35, high:0.50, limit:1.00, lead:0.50, tier:"Quick_Win", status:"ASSUMPTION_BOUNDED", source:"T3_Intervention_Catalogue.md §2 (A-04 lower/leak-cut band) [ASSUMPTION]", how:"Conduct ultrasonic/electronic leak checks across VRF, split AC & chiller pipework; tighten flare joints and log every kg recharged.", data:"Chiller & AC nameplate kg charge and annual top-up log by gas (R-410A, R-32, R-134a) per campus (REQ-04)" },
+  { id:"A-04b", name:"Low-GWP Refrigerant Retrofit (R-410A/R-22 to R-32/Low-GWP)", cls:"A", line:"refrigerants", seq:2, low:0.30, central:0.50, high:0.66, limit:1.00, lead:2.50, tier:"Medium", status:"ASSUMPTION_BOUNDED", source:"T3_Intervention_Catalogue.md §2 (A-04) & IPCC AR6 GWPs [CALCULATED/ASSUMPTION]", how:"Phase out legacy high-GWP units during lifecycle replacement toward R-32 or lower-GWP inverter chillers with recovery cylinders.", data:"Chiller age profile, HVAC capital replacement schedule & AR6 inventory check (REQ-04)" },
+  { id:"A-05", name:"Hostel Solar Thermal Water Heating & PPA-Backed Induction", cls:"A", line:"lpg", seq:1, low:0.15, central:0.50, high:0.70, limit:1.00, lead:2.00, tier:"Medium", status:"ASSUMPTION_BOUNDED", source:"T3_Intervention_Catalogue.md §2 & Params_Scenarios.csv (A05) [ASSUMPTION]", how:"Expand evacuated-tube solar water heaters on hostel roofs and transition suitable canteen batch boilers to solar/PPA induction.", data:"Hostel water-heating vs mess cooking LPG invoice split (kg/yr) per campus (REQ-03a)" },
+  { id:"A-08a", name:"Canteen Anaerobic Biogas Replacement of Kitchen LPG", cls:"A", line:"lpg", seq:2, low:0.10, central:0.20, high:0.30, limit:0.80, lead:2.00, tier:"Medium", status:"ASSUMPTION_BOUNDED", source:"T3_Intervention_Catalogue.md §2 (A-08) [ASSUMPTION]", how:"Route segregated campus canteen organic food waste into biodigesters piping scrubbed biomethane to kitchen burners.", data:"Daily hostel/canteen food waste kg/day & burner retrofitting audit (REQ-02b, REQ-03a)" },
+  { id:"A-06", name:"Solar-BESS Peak Shaving & DG Runtime Displacement", cls:"A", line:"diesel", seq:1, low:0.40, central:0.60, high:0.75, limit:1.00, lead:2.50, tier:"Medium", status:"ASSUMPTION_BOUNDED", source:"T3_Intervention_Catalogue.md §2 & Params_Scenarios.csv (A06) [ASSUMPTION]", how:"Deploy stationary lithium BESS + automatic transfer switching to cover short grid outages and cap DG runtimes.", data:"Hourly grid outage log & actual burnt DG litres/yr excl. closing tank stock (REQ-03b)" },
+  { id:"A-07a", name:"Campus-Owned Vehicle Fleet Electrification", cls:"A", line:"vehicles", seq:1, low:0.30, central:0.70, high:0.90, limit:1.00, lead:2.00, tier:"Medium", status:"ASSUMPTION_BOUNDED", source:"T3_Intervention_Catalogue.md §2 & Params_Scenarios.csv (A07) [ASSUMPTION]", how:"Replace aging petrol/diesel campus fleet vans and buses with electric vehicles coupled to on-campus solar chargers.", data:"Fleet km/fuel logs (petrol/diesel L/yr) by campus & vehicle duty cycle (REQ-03c)" },
+  { id:"A-07b", name:"Electric Commuter Shuttle, Carpool & Active-Mode Shift", cls:"A", line:"commuting", seq:1, low:0.20, central:0.50, high:0.65, limit:1.00, lead:3.00, tier:"Medium", status:"ASSUMPTION_BOUNDED", source:"Params_Scenarios.csv (Scope3_Abatement_Max=0.50) & T3 A-07 [ASSUMPTION]", how:"Launch Dehradun-city electric shuttle routes, staggered bus passes, EV two-wheeler incentives, and safe campus pedestrian/cycle paths.", data:"Annual employee & student commute mode/km survey separated by Bidholi vs Kandoli (REQ-02b, REQ-06)" },
+  { id:"A-09", name:"Low-Carbon Plant-Forward Canteen Menu & Zero-Waste Procurement", cls:"A", line:"food", seq:1, low:0.15, central:0.35, high:0.50, limit:1.00, lead:0.75, tier:"Quick_Win", status:"ASSUMPTION_BOUNDED", source:"UPES-GHG-Report 2024-25.pdf p.34 & Params_Scenarios (Scope3_Abatement_Max) [ASSUMPTION]", how:"Increase plant-forward default meal options, optimize portion planning, and source local seasonal produce.", data:"Mess/canteen daily meal counts by veg vs non-veg & Bidholi share (REQ-02b)" },
+  { id:"A-08b", name:"Organic Waste Composting, Recycling & Landfill Methane Avoidance", cls:"A", line:"waste", seq:1, low:0.40, central:0.60, high:0.80, limit:1.00, lead:0.75, tier:"Quick_Win", status:"ASSUMPTION_BOUNDED", source:"UPES-GHG-Report 2024-25.pdf p.34 & T3 A-08 [ASSUMPTION]", how:"Enforce 3-bin source segregation, expand on-campus composting pits for food/garden waste, and divert dry recyclables.", data:"Monthly waste tonnage (MT) by stream (food, organics, recyclables) per campus (REQ-02b)" },
+  { id:"A-10", name:"Virtual Conferencing & Rail-First Business Travel Policy", cls:"A", line:"business_travel", seq:1, low:0.20, central:0.40, high:0.60, limit:1.00, lead:0.50, tier:"Quick_Win", status:"ASSUMPTION_BOUNDED", source:"T2_Emissions_Hotspot_Analysis.md Tier 3 [ASSUMPTION]", how:"Mandate virtual attendance for routine academic/admin meetings and prioritize rail/EVs for regional travel.", data:"Annual faculty/admin road & air travel logs (km & ticket class) per campus (REQ-02b, Energy Audit)" },
+  { id:"A-11", name:"Low-Carbon Construction Materials & Circular IT Procurement", cls:"A", line:"capital_goods", seq:1, low:0.00, central:0.00, high:0.00, limit:0.00, lead:6.00, tier:"Long_Term", status:"UNQUANTIFIED", source:"UPES-GHG-Report 2024-25.pdf p.17 & CapGoods Memo [UNQUANTIFIED]", how:"Require green-cement/low-clinker specs and extended IT hardware lifecycles once procurement audit is completed.", data:"Multi-year capital expenditure ledger (INR) by asset class & supplier EPDs (REQ-02b)" },
+  { id:"A-12", name:"Fire-Suppression Clean-Agent Conversion (HCFC-123 to FK-5-1-12)", cls:"A", line:"fire_suppression", seq:1, low:0.00, central:0.00, high:0.00, limit:0.00, lead:3.00, tier:"Medium", status:"UNQUANTIFIED", source:"UPES-GHG-Report 2024-25.pdf pp.11 & 32 [UNQUANTIFIED]", how:"Transition remaining HCFC-123 units during scheduled hydrostatic recertification to FK-5-1-12 (GWP <1).", data:"Fire-extinguisher / suppression system asset register & refill mass kg/yr (REQ-04)" },
+  { id:"B-04", name:"IoT Smart Utility Sub-Metering (UPCL Meters, DG, HVAC Logs)", cls:"B", line:"electricity", seq:99, low:0.00, central:0.00, high:0.00, limit:0.00, lead:0.50, tier:"Quick_Win", status:"MONITORING_ONLY_ZERO_CREDIT", source:"T3_Intervention_Catalogue.md §3 (B-04)", how:"Install automated smart meters on Bidholi feeders, DG runtime loggers, and HVAC refrigerant mass weigh-scales.", data:"Meter list & campus electrical single-line diagram (REQ-02a, REQ-03, REQ-04)" },
+  { id:"B-01", name:"GIS Vegetation Mapping & Nail-Free QR Tree Tagging", cls:"B", line:"on_campus_land", seq:99, low:0.00, central:0.00, high:0.00, limit:0.00, lead:0.25, tier:"Quick_Win", status:"MONITORING_ONLY_ZERO_CREDIT", source:"T3_Intervention_Catalogue.md §3 (B-01)", how:"Delineate Z01-Z09 GIS boundaries and attach expandable nail-free QR collars/paint bands at 1.30 m.", data:"1-day pilot reconnaissance walk & Horticulture access clearance (REQ-07)" },
+  { id:"B-02", name:"100-Tree Stainless-Steel Dendrometer Band Subsample", cls:"B", line:"on_campus_land", seq:99, low:0.00, central:0.00, high:0.00, limit:0.00, lead:0.25, tier:"Quick_Win", status:"MONITORING_ONLY_ZERO_CREDIT", source:"T3_Intervention_Catalogue.md §3 (B-02) & Upadhyay et al. (2025)", how:"Install 0.1 mm precision spring-tension bands on ~100 stratified campus trees for quarterly increment reading.", data:"Time-1 census completion & Track A/B deadline decision" },
+  { id:"B-03", name:"UAV / Drone Canopy Cover & Z08 Slope Photogrammetry", cls:"B", line:"on_campus_land", seq:99, low:0.00, central:0.00, high:0.00, limit:0.00, lead:0.50, tier:"Quick_Win", status:"MONITORING_ONLY_ZERO_CREDIT", source:"T3_Intervention_Catalogue.md §3 (B-03)", how:"Fly grid UAV RGB/multispectral survey over Z01-Z09 to measure canopy cover % and steep perimeter boundaries.", data:"Estate flight permission & DGCA campus clearance" },
+  { id:"B-05", name:"Digital Carbon Ledger & Auditable GHG/Biomass MRV Platform", cls:"B", line:"electricity", seq:99, low:0.00, central:0.00, high:0.00, limit:0.00, lead:1.00, tier:"Medium", status:"MONITORING_ONLY_ZERO_CREDIT", source:"T3_Intervention_Catalogue.md §3 (B-05)", how:"Deploy centralized audit workbook linking monthly utility invoices, GWDD densities, and verification logs.", data:"Institutional data governance sign-off (REQ-01..REQ-07)" },
+  { id:"C-01", name:"Native Multi-Tier Tree Enrichment on Available Campus Land (3.67-7.33 tCO2/ha/yr)", cls:"C", line:"on_campus_land", seq:1, low:3.67, central:5.50, high:7.33, limit:1.00, lead:8.00, tier:"Long_Term", status:"QUANTIFIED_FROM_SOURCE", source:"Kaul, Mohren & Dadhwal (2010) 1.0-2.0 Mg C/ha/yr & T4 MCDA [LITERATURE]", how:"Plant T4 native species (Syzygium cumini, Azadirachta indica, Cassia fistula, Albizia lebbeck, FRI-DS-14 Dalbergia sissoo) on verified unbuilt plantable land.", data:"Verified Estate CAD unbuilt plantable ha (REQ-05) & FRI horticulturist soil review" },
+  { id:"C-02", name:"Native Bamboo Slope Belts (D. strictus, 1.47-3.67 tCO2/ha/yr)", cls:"C", line:"on_campus_land", seq:2, low:0.00, central:0.00, high:0.00, limit:0.00, lead:6.00, tier:"Long_Term", status:"UNQUANTIFIED", source:"Kaushal et al. (2016) [CITE NEEDED] & Kaushal et al. (2022) [CITE NEEDED]", how:"Establish D. strictus clumps along Z08 erosion slopes once primary bamboo equations are verified.", data:"Kaushal et al. (2016/2022) PDFs & Z08 slope area m2" },
+  { id:"C-03", name:"Assisted Natural Regeneration & Understory Shrubs (Z08)", cls:"C", line:"on_campus_land", seq:3, low:0.00, central:0.00, high:0.00, limit:0.00, lead:6.00, tier:"Long_Term", status:"UNQUANTIFIED", source:"T3_Intervention_Catalogue.md §4 (C-03) [UNQUANTIFIED]", how:"Protect natural Doon regeneration on perimeter slopes via weeding and firebreaks; measure via quadrats.", data:"Doon Valley shrub growth rate study or quadrat harvest" },
+  { id:"C-04", name:"Durable Biochar from Prunings & Woody Litter", cls:"C", line:"on_campus_land", seq:4, low:0.00, central:0.00, high:0.00, limit:0.00, lead:3.00, tier:"Medium", status:"UNQUANTIFIED", source:"T3_Intervention_Catalogue.md §4 (C-04) [UNQUANTIFIED]", how:"Pyrolyze annual campus pruning trimmings (excluding live tree growth increment to prevent double-counting) for soil amendment.", data:"Annual dry pruning mass (t DM/yr), pyrolysis yield & IPCC stable C% [CITE NEEDED]" }
+];
+
+// =========================================================================
+// STATE
+// =========================================================================
+let state = {
+  lines: JSON.parse(JSON.stringify(UPES_CASE_A_LINES)),
+  measureState: {}, // id -> { enabled: bool, val: number }
+  preset: "all_quant",
+  lastRun: null
+};
+
+function initDefaultMeasures() {
+  state.measureState = {};
+  for (const m of CATALOGUE) {
+    state.measureState[m.id] = {
+      enabled: (m.status !== "UNQUANTIFIED" && m.cls !== "B"),
+      val: m.central
+    };
+  }
+}
+initDefaultMeasures();
+
+// =========================================================================
+// UTILITIES & VALIDATION
+// =========================================================================
+function fmt(n, d = 2) {
+  return Number(n).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+}
+
+function getSelectedGridEf() {
+  const key = document.getElementById("gridEfSelect").value;
+  const opt = GRID_EF_OPTIONS.find(x => x.key === key);
+  return opt ? opt.val : EF_IMPLIED;
+}
+
+function validateAndParseLines() {
+  const errors = [];
+  const parsed = [];
+  const reqSet = new Set(["electricity","lpg","diesel","refrigerants","vehicles","commuting","food","waste","business_travel","capital_goods"]);
+  const seen = new Set();
+
+  state.lines.forEach((ln, idx) => {
+    const src = String(ln.source || "").trim().toLowerCase();
+    seen.add(src);
+    let rowErr = "";
+    const amt = Number(ln.amount);
+    const ef = Number(ln.ef);
+    const tco2e = Number(ln.tco2e);
+    const unit = String(ln.unit || "").trim();
+    const efUnit = String(ln.ef_unit || "").trim();
+
+    if (ln.amount === "" || ln.ef === "" || ln.tco2e === "" || isNaN(amt) || isNaN(ef) || isNaN(tco2e)) {
+      rowErr = "Blank or non-numeric amount / EF / tCO2e.";
+    } else if (amt < 0 || ef < 0 || tco2e < 0) {
+      rowErr = "Negative values are prohibited.";
+    } else if (!unit) {
+      rowErr = "Missing unit.";
+    }
+
+    let mwh = null;
+    if (!rowErr && src === "electricity") {
+      const ul = unit.toLowerCase();
+      const efl = efUnit.toLowerCase();
+      let calc = 0;
+      if (ul === "kwh") {
+        mwh = amt / 1000.0;
+        if (efl.includes("kwh")) calc = amt * ef;
+        else if (efl.includes("mwh")) calc = mwh * ef;
+        else rowErr = "Electricity EF unit must specify kWh or MWh.";
+      } else if (ul === "mwh") {
+        mwh = amt;
+        if (efl.includes("mwh")) calc = mwh * ef;
+        else if (efl.includes("kwh")) calc = (amt * 1000.0) * ef;
+        else rowErr = "Electricity EF unit must specify kWh or MWh.";
+      } else {
+        rowErr = `Unsupported electricity unit '${unit}' (expected kWh or MWh).`;
+      }
+      if (!rowErr && calc > 0 && Math.abs(calc - tco2e) / Math.max(tco2e, 1e-9) > 0.015) {
+        rowErr = `Unit/factor mismatch: ${amt} ${unit} x ${ef} ${efUnit} = ${calc.toFixed(2)} vs ${tco2e.toFixed(2)} tCO2e.`;
+      }
+    } else if (!rowErr && amt > 0 && ef > 0) {
+      const calc = amt * ef;
+      if (Math.abs(calc - tco2e) / Math.max(tco2e, 1e-9) > 0.02) {
+        rowErr = `Activity x EF (${calc.toFixed(2)}) differs from tCO2e (${tco2e.toFixed(2)}).`;
+      }
+    }
+
+    ln._error = rowErr;
+    if (rowErr) errors.push(`Row ${idx + 1} (${src}): ${rowErr}`);
+    parsed.push({ ...ln, source: src, amount: amt, ef: ef, tco2e: tco2e, mwh: mwh });
+  });
+
+  for (const r of reqSet) {
+    if (!seen.has(r)) errors.push(`Missing required source line: ${r}`);
+  }
+  return { valid: errors.length === 0, errors, lines: parsed };
+}
+
+// =========================================================================
+// CORE SEQUENTIAL ENGINE (IDENTICAL LOGIC TO mitigation_advisor.py)
+// =========================================================================
+function evaluateModel(parsedLines, settings, efOverride = null, basisOverride = null, customWeights = null) {
+  const efVal = efOverride !== null ? efOverride : settings.gridEf;
+  const basis = basisOverride !== null ? basisOverride : settings.basis;
+  const shareFrac = settings.bidholiPct / 100.0;
+  const yearsDelta = Math.max(0, settings.targetYear - 2025);
+  const popScale = Math.pow(1.0 + settings.growthPct / 100.0, yearsDelta);
+
+  // Clone and apply grid EF + Bidholi share + optional target-year growth scaling
+  // Note: When bidholiPct=100% and growthPct=0%, lines equal exact Python baseline identically!
+  const lines = parsedLines.map(ln => {
+    let baseT = ln.tco2e;
+    if (ln.source === "electricity" && ln.mwh !== null) {
+      baseT = ln.mwh * efVal;
+    }
+    const scaledT = baseT * shareFrac * popScale;
+    return { ...ln, effectiveTco2e: scaledT };
+  });
+
+  const lineMap = {};
+  for (const ln of lines) lineMap[ln.source] = ln.effectiveTco2e;
+  const totalBaseline = lines.reduce((acc, x) => acc + x.effectiveTco2e, 0);
+
+  const remLow = { ...lineMap };
+  const remCen = { ...lineMap };
+  const remHi = { ...lineMap };
+
+  const quantA = CATALOGUE
+    .filter(m => m.cls === "A" && m.status !== "UNQUANTIFIED" && (m.line in lineMap))
+    .sort((a, b) => a.line.localeCompare(b.line) || a.seq - b.seq || a.id.localeCompare(b.id));
+
+  const measureResults = [];
+  for (const m of quantA) {
+    const st = state.measureState[m.id];
+    let fLo = 0, fCen = 0, fHi = 0;
+    const isLocBlocked = (basis === "location" && m.id === "A-02");
+    if (st && st.enabled && !isLocBlocked) {
+      if (customWeights && customWeights[m.id] !== undefined) {
+        fCen = Math.min(m.limit, customWeights[m.id]);
+        fLo = fCen; fHi = fCen;
+      } else {
+        fLo = Math.min(m.low, m.limit);
+        // Active slider value drives Central avoided!
+        fCen = Math.min(st.val, m.limit);
+        fHi = Math.min(m.high, m.limit);
+      }
+    }
+
+    const avLo = remLow[m.line] * fLo;
+    remLow[m.line] = Math.max(0.0, remLow[m.line] - avLo);
+
+    const avCen = remCen[m.line] * fCen;
+    remCen[m.line] = Math.max(0.0, remCen[m.line] - avCen);
+
+    const avHi = remHi[m.line] * fHi;
+    remHi[m.line] = Math.max(0.0, remHi[m.line] - avHi);
+
+    measureResults.push({
+      ...m,
+      enabled: Boolean(st && st.enabled && !isLocBlocked),
+      locationBlocked: isLocBlocked,
+      sliderVal: st ? st.val : m.central,
+      baselineLine: lineMap[m.line],
+      avoidedLow: avLo,
+      avoidedCentral: avCen,
+      avoidedHigh: avHi,
+      residualAfterCentral: remCen[m.line]
+    });
+  }
+
+  const rankedA = [...measureResults].sort((a, b) => (b.avoidedCentral - a.avoidedCentral) || (a.lead - b.lead) || a.id.localeCompare(b.id));
+
+  const lineSummary = lines.map(ln => {
+    const ms = measureResults.filter(r => r.line === ln.source);
+    const activeMs = ms.filter(r => r.avoidedCentral > 0);
+    const best = activeMs.length ? activeMs.reduce((p, c) => c.avoidedCentral > p.avoidedCentral ? c : p) : (ms.length ? ms[0] : null);
+    return {
+      source: ln.source,
+      scope: ln.scope,
+      baseline: ln.effectiveTco2e,
+      bestId: best ? (best.locationBlocked && activeMs.length === 0 ? "NONE (Loc-based)" : best.id) : "NONE (unquantified)",
+      avoidedLow: ms.reduce((a, x) => a + x.avoidedLow, 0),
+      avoidedCentral: ms.reduce((a, x) => a + x.avoidedCentral, 0),
+      avoidedHigh: ms.reduce((a, x) => a + x.avoidedHigh, 0),
+      residualCentral: remCen[ln.source],
+      residualLowCut: remLow[ln.source],
+      residualHighCut: remHi[ln.source]
+    };
+  });
+
+  const totAvLo = measureResults.reduce((a, x) => a + x.avoidedLow, 0);
+  const totAvCen = measureResults.reduce((a, x) => a + x.avoidedCentral, 0);
+  const totAvHi = measureResults.reduce((a, x) => a + x.avoidedHigh, 0);
+  const postACen = Object.values(remCen).reduce((a, x) => a + x, 0);
+  const postALowCut = Object.values(remLow).reduce((a, x) => a + x, 0);
+  const postAHiCut = Object.values(remHi).reduce((a, x) => a + x, 0);
+
+  // Packages
+  const tiers = [
+    { key: "Quick_Win", label: "< 1 year" },
+    { key: "Medium", label: "1-5 years" },
+    { key: "Long_Term", label: "> 5 years" }
+  ];
+  let cumCut = 0;
+  const packages = tiers.map(t => {
+    const tms = rankedA.filter(r => r.tier === t.key && r.enabled);
+    const cutLo = tms.reduce((a, x) => a + x.avoidedLow, 0);
+    const cutCen = tms.reduce((a, x) => a + x.avoidedCentral, 0);
+    const cutHi = tms.reduce((a, x) => a + x.avoidedHigh, 0);
+    cumCut += cutCen;
+    return {
+      tier: t.key,
+      window: t.label,
+      measures: tms.map(x => x.id).join(", ") || "None quantified/enabled",
+      cutLow: cutLo, cutCentral: cutCen, cutHigh: cutHi,
+      cumCutCentral: cumCut,
+      residualAfter: Math.max(0.0, totalBaseline - cumCut)
+    };
+  });
+
+  // Class B locked strictly 0
+  const classB = CATALOGUE.filter(m => m.cls === "B").map(b => ({ ...b, avoidedLow: 0, avoidedCentral: 0, avoidedHigh: 0 }));
+
+  // Class C genuine planting flux (tCO2/yr)
+  const classC = CATALOGUE.filter(m => m.cls === "C" && m.status !== "UNQUANTIFIED").map(c => {
+    const st = state.measureState[c.id];
+    const on = st ? st.enabled : true;
+    const rateCen = on ? (customWeights && customWeights[c.id] !== undefined ? customWeights[c.id] : st.val) : 0;
+    const rateLo = on ? c.low : 0;
+    const rateHi = on ? c.high : 0;
+    return {
+      ...c,
+      enabled: on,
+      fluxLow: settings.landHa * rateLo,
+      fluxCentral: settings.landHa * rateCen,
+      fluxHigh: settings.landHa * rateHi
+    };
+  });
+
+  const cFluxLo = classC.reduce((a, x) => a + x.fluxLow, 0);
+  const cFluxCen = classC.reduce((a, x) => a + x.fluxCentral, 0);
+  const cFluxHi = classC.reduce((a, x) => a + x.fluxHigh, 0);
+
+  const extGapOpt = Math.max(0.0, postAHiCut - cFluxHi);
+  const extGapCen = Math.max(0.0, postACen - cFluxCen);
+  const extGapCons = Math.max(0.0, postALowCut - cFluxLo);
+
+  const unquantified = CATALOGUE.filter(m => m.status === "UNQUANTIFIED");
+
+  return {
+    settings,
+    efVal,
+    basis,
+    totalBaseline,
+    lineSummary,
+    rankedA,
+    packages,
+    classB,
+    classC,
+    unquantified,
+    totAvoided: { low: totAvLo, central: totAvCen, high: totAvHi },
+    postAResidual: { opt: postAHiCut, central: postACen, cons: postALowCut },
+    classCFlux: { low: cFluxLo, central: cFluxCen, high: cFluxHi },
+    extGap: { opt: extGapOpt, central: extGapCen, cons: extGapCons }
+  };
+}
+
+// =========================================================================
+// DETERMINISTIC PRNG (MULBERRY32, SEED 20261204) + TRIANGULAR SAMPLER + MC
+// =========================================================================
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function() {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function sampleTriangular(rng, low, high, mode) {
+  if (high <= low) return low;
+  const m = Math.min(high, Math.max(low, mode));
+  const u = rng();
+  const c = (m - low) / (high - low);
+  if (u < c) return low + Math.sqrt(u * (high - low) * (m - low));
+  return high - Math.sqrt((1.0 - u) * (high - low) * (high - m));
+}
+
+function quantile(sorted, q) {
+  if (!sorted.length) return 0;
+  const idx = q * (sorted.length - 1);
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  if (lo === hi) return sorted[lo];
+  const f = idx - lo;
+  return sorted[lo] * (1.0 - f) + sorted[hi] * f;
+}
+
+function runMonteCarlo1000(parsedLines, settings) {
+  const rng = mulberry32(20261204);
+  const redFixed = [], gapFixed = [], redJoint = [], gapJoint = [];
+  const quantA = CATALOGUE.filter(m => m.cls === "A" && m.status !== "UNQUANTIFIED");
+  const quantC = CATALOGUE.filter(m => m.cls === "C" && m.status !== "UNQUANTIFIED");
+  const hasMwh = parsedLines.some(ln => ln.source === "electricity" && ln.mwh !== null);
+
+  for (let t = 0; t < 1000; t++) {
+    const w = {};
+    for (const m of quantA) {
+      const st = state.measureState[m.id];
+      w[m.id] = (st && st.enabled) ? sampleTriangular(rng, m.low, m.high, st.val) : 0.0;
+    }
+    for (const c of quantC) {
+      const st = state.measureState[c.id];
+      w[c.id] = (st && st.enabled) ? sampleTriangular(rng, c.low, c.high, st.val) : 0.0;
+    }
+    const rF = evaluateModel(parsedLines, settings, settings.gridEf, settings.basis, w);
+    redFixed.push(rF.totAvoided.central);
+    gapFixed.push(rF.extGap.central);
+
+    const efDraw = hasMwh ? GRID_EF_OPTIONS[Math.floor(rng() * GRID_EF_OPTIONS.length)].val : settings.gridEf;
+    const rJ = evaluateModel(parsedLines, settings, efDraw, settings.basis, w);
+    redJoint.push(rJ.totAvoided.central);
+    gapJoint.push(rJ.extGap.central);
+  }
+  redFixed.sort((a,b)=>a-b); gapFixed.sort((a,b)=>a-b);
+  redJoint.sort((a,b)=>a-b); gapJoint.sort((a,b)=>a-b);
+  return {
+    fixedRed: [quantile(redFixed,0.1), quantile(redFixed,0.5), quantile(redFixed,0.9)],
+    fixedGap: [quantile(gapFixed,0.1), quantile(gapFixed,0.5), quantile(gapFixed,0.9)],
+    jointRed: [quantile(redJoint,0.1), quantile(redJoint,0.5), quantile(redJoint,0.9)],
+    jointGap: [quantile(gapJoint,0.1), quantile(gapJoint,0.5), quantile(gapJoint,0.9)]
+  };
+}
+
+// =========================================================================
+// CANVAS WATERFALL CHART
+// =========================================================================
+function drawWaterfall(res) {
+  const canvas = document.getElementById("waterfallCanvas");
+  const dpr = window.devicePixelRatio || 1;
+  const W = 940, H = 430;
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+
+  const cs = getComputedStyle(document.documentElement);
+  const bg = cs.getPropertyValue("--canvas-bg").trim() || "#ffffff";
+  const gridCol = cs.getPropertyValue("--canvas-grid").trim() || "#e2e8f0";
+  const txtCol = cs.getPropertyValue("--canvas-text").trim() || "#1e293b";
+  const quickCol = cs.getPropertyValue("--quick").trim() || "#0284c7";
+  const medCol = cs.getPropertyValue("--accent").trim() || "#2563eb";
+
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  const bars = [{ label: "Baseline", lo: 0, hi: res.totalBaseline, color: "#475569", txt: fmt(res.totalBaseline, 0) }];
+  let run = res.totalBaseline;
+  for (const r of res.rankedA) {
+    if (r.avoidedCentral <= 0.5) continue;
+    const nxt = Math.max(0, run - r.avoidedCentral);
+    bars.push({
+      label: r.id,
+      lo: nxt, hi: run,
+      color: r.tier === "Quick_Win" ? quickCol : medCol,
+      txt: "-" + fmt(r.avoidedCentral, 0)
+    });
+    run = nxt;
+  }
+  bars.push({ label: "Post-A Gap", lo: 0, hi: run, color: "#f59e0b", txt: fmt(run, 0) });
+  if (res.classCFlux.central > 0) {
+    const nxt = Math.max(0, run - res.classCFlux.central);
+    bars.push({ label: "C-01 Trees", lo: nxt, hi: run, color: "#16a34a", txt: "-" + fmt(res.classCFlux.central, 1) });
+    run = nxt;
+  }
+  bars.push({ label: "Ext. Gap", lo: 0, hi: run, color: "#dc2626", txt: fmt(run, 0) });
+
+  const padL = 72, padR = 24, padT = 38, padB = 78;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const ymax = Math.max(res.totalBaseline * 1.14, 100);
+  const yPx = v => padT + ph * (1 - v / ymax);
+
+  // Grid lines
+  ctx.font = "11px Segoe UI, sans-serif";
+  ctx.textBaseline = "middle";
+  for (let i = 0; i <= 5; i++) {
+    const v = (ymax * i) / 5;
+    const yp = yPx(v);
+    ctx.strokeStyle = gridCol;
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, yp); ctx.lineTo(W - padR, yp); ctx.stroke();
+    ctx.fillStyle = txtCol;
+    ctx.textAlign = "right";
+    ctx.fillText(fmt(v, 0), padL - 8, yp);
+  }
+  ctx.strokeStyle = txtCol;
+  ctx.beginPath();
+  ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB);
+  ctx.stroke();
+
+  const step = pw / bars.length;
+  const bw = Math.min(54, step * 0.64);
+  bars.forEach((b, i) => {
+    const cx = padL + (i + 0.5) * step;
+    const x = cx - bw / 2;
+    const y1 = yPx(b.hi), y2 = yPx(b.lo);
+    const bh = Math.max(2, y2 - y1);
+    ctx.fillStyle = b.color;
+    ctx.fillRect(x, y1, bw, bh);
+    ctx.fillStyle = txtCol;
+    ctx.font = "bold 10.5px Segoe UI, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "bottom";
+    ctx.fillText(b.txt, cx, y1 - 3);
+    ctx.font = "10.5px Segoe UI, sans-serif";
+    ctx.textBaseline = "top";
+    ctx.fillText(b.label, cx, H - padB + 8);
+  });
+
+  // Legend
+  const leg = [
+    ["#475569", "Baseline"],
+    [quickCol, "Class A Quick Win"],
+    [medCol, "Class A Medium"],
+    ["#f59e0b", "Post-A Gap"],
+    ["#16a34a", "Class C Planting"],
+    ["#dc2626", "Remaining Ext. Gap"]
+  ];
+  let lx = padL;
+  const ly = H - 24;
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.font = "10.5px Segoe UI, sans-serif";
+  for (const [col, txt] of leg) {
+    ctx.fillStyle = col;
+    ctx.fillRect(lx, ly - 5, 11, 11);
+    ctx.fillStyle = txtCol;
+    ctx.fillText(txt, lx + 15, ly);
+    lx += ctx.measureText(txt).width + 32;
+  }
+}
+
+// =========================================================================
+// RENDER INPUTS & RESULTS
+// =========================================================================
+function renderLinesTable() {
+  const tbody = document.getElementById("linesTbody");
+  tbody.innerHTML = "";
+  state.lines.forEach((ln, idx) => {
+    const tr = document.createElement("tr");
+    if (ln._error) tr.className = "row-err";
+    tr.innerHTML = `
+      <td><strong>${ln.source}</strong> <span style="color:var(--text-muted);">(S${ln.scope})</span></td>
+      <td class="adv-col"><input type="number" step="any" min="0" data-idx="${idx}" data-field="amount" value="${ln.amount}"></td>
+      <td class="adv-col"><input type="text" data-idx="${idx}" data-field="unit" value="${ln.unit}"></td>
+      <td class="adv-col"><input type="number" step="any" min="0" data-idx="${idx}" data-field="ef" value="${ln.ef}"></td>
+      <td class="adv-col"><input type="text" data-idx="${idx}" data-field="ef_unit" value="${ln.ef_unit}"></td>
+      <td><input type="number" step="any" min="0" data-idx="${idx}" data-field="tco2e" value="${ln.tco2e}"></td>
+    `;
+    tbody.appendChild(tr);
+    const errTr = document.createElement("tr");
+    errTr.id = `rowErr_${idx}`;
+    errTr.className = "row-err";
+    errTr.style.display = ln._error ? "table-row" : "none";
+    errTr.innerHTML = `<td colspan="6" class="row-err-msg" id="rowErrMsg_${idx}">${ln._error || ""}</td>`;
+    tbody.appendChild(errTr);
+  });
+
+  tbody.querySelectorAll("input").forEach(inp => {
+    inp.addEventListener("input", e => {
+      const i = Number(e.target.dataset.idx);
+      const f = e.target.dataset.field;
+      const val = e.target.value;
+      state.lines[i][f] = val;
+      // Sync tCO2e <-> amount automatically when user edits amount, ef, or tco2e interactively
+      if ((f === "amount" || f === "ef") && state.lines[i].amount !== "" && state.lines[i].ef !== "") {
+        const a = Number(state.lines[i].amount), efv = Number(state.lines[i].ef);
+        const u = String(state.lines[i].unit || "").toLowerCase(), eu = String(state.lines[i].ef_unit || "").toLowerCase();
+        if (!isNaN(a) && !isNaN(efv) && a >= 0 && efv >= 0) {
+          let synced = null;
+          if (state.lines[i].source === "electricity") {
+            if (!(u === "kwh" && eu.includes("mwh")) && !(u === "mwh" && eu.includes("kwh"))) synced = Number((a * efv).toFixed(2));
+          } else {
+            synced = Number((a * efv).toFixed(2));
+          }
+          if (synced !== null) {
+            state.lines[i].tco2e = synced;
+            const tInp = tbody.querySelector(`input[data-idx="${i}"][data-field="tco2e"]`);
+            if (tInp) tInp.value = synced;
+          }
+        }
+      } else if (f === "tco2e" && state.lines[i].tco2e !== "" && state.lines[i].ef !== "") {
+        const tVal = Number(state.lines[i].tco2e), efv = Number(state.lines[i].ef);
+        const u = String(state.lines[i].unit || "").toLowerCase(), eu = String(state.lines[i].ef_unit || "").toLowerCase();
+        if (!isNaN(tVal) && !isNaN(efv) && tVal >= 0 && efv > 0) {
+          let newAmt = null;
+          if (state.lines[i].source === "electricity") {
+            if (!(u === "kwh" && eu.includes("mwh")) && !(u === "mwh" && eu.includes("kwh"))) newAmt = Number((tVal / efv).toFixed(2));
+          } else {
+            newAmt = Number((tVal / efv).toFixed(2));
+          }
+          if (newAmt !== null) {
+            state.lines[i].amount = newAmt;
+            const aInp = tbody.querySelector(`input[data-idx="${i}"][data-field="amount"]`);
+            if (aInp) aInp.value = newAmt;
+          }
+        }
+      }
+      runAndRender(false);
+    });
+  });
+}
+
+let activeMeasureTab = "A";
+
+function renderMeasures() {
+  const wrap = document.getElementById("measuresContainer");
+  wrap.innerHTML = "";
+  const buckets = { A: [], B: [], C: [], UNQ: [] };
+  for (const m of CATALOGUE) {
+    if (m.cls === "B") buckets.B.push(m);
+    else if (m.status === "UNQUANTIFIED") buckets.UNQ.push(m);
+    else if (m.cls === "C") buckets.C.push(m);
+    else buckets.A.push(m);
+  }
+  const tabDefs = [
+    { key: "A", items: buckets.A },
+    { key: "B", items: buckets.B },
+    { key: "C", items: buckets.C },
+    { key: "UNQ", items: buckets.UNQ }
+  ];
+  for (const td of tabDefs) {
+    const pane = document.createElement("div");
+    pane.className = "measure-pane";
+    pane.dataset.mpane = td.key;
+    pane.style.display = (td.key === activeMeasureTab) ? "block" : "none";
+
+    for (const m of td.items) {
+      const st = state.measureState[m.id];
+      const div = document.createElement("div");
+      const isUnq = m.status === "UNQUANTIFIED";
+      div.className = "measure-item" + (isUnq ? " unquant" : "");
+      div.title = `Source: ${m.source}`;
+
+      if (m.cls === "B") {
+        div.innerHTML = `
+          <div class="measure-top">
+            <span>${m.id}: ${m.name}</span>
+            <span class="badge">LOCKED 0 credit</span>
+          </div>
+          <div class="measure-meta">${m.source}</div>
+        `;
+      } else if (isUnq) {
+        div.innerHTML = `
+          <div class="measure-top">
+            <span>${m.id}: ${m.name}</span>
+            <span class="badge warn">UNQUANTIFIED</span>
+          </div>
+          <div class="measure-meta">Needs: ${m.data}</div>
+        `;
+      } else {
+        const isC = m.cls === "C";
+        const unitLbl = isC ? " tCO2/ha/yr" : "%";
+        const minV = isC ? m.low : m.low * 100;
+        const maxV = isC ? m.high : m.high * 100;
+        const curV = isC ? st.val : st.val * 100;
+        const stepV = isC ? 0.05 : 1;
+        div.innerHTML = `
+          <div class="measure-top">
+            <span>${m.id}: ${m.name}</span>
+            <label class="toggle-wrap">
+              <span class="slider-val" id="mval_${m.id}">${isC ? curV.toFixed(2) + unitLbl : curV.toFixed(0) + "%"}</span>
+              <input type="checkbox" id="mchk_${m.id}" ${st.enabled ? "checked" : ""}>
+            </label>
+          </div>
+          <input type="range" id="msld_${m.id}" min="${minV}" max="${maxV}" step="${stepV}" value="${curV}" ${st.enabled ? "" : "disabled"}>
+          <div class="measure-meta">Line: <code>${m.line}</code> | Range: ${isC ? m.low.toFixed(2)+"-"+m.high.toFixed(2)+" tCO2/ha/yr" : (m.low*100).toFixed(0)+"-"+(m.high*100).toFixed(0)+"%"} | Lead: ${m.lead} yr</div>
+        `;
+      }
+      pane.appendChild(div);
+
+      if (m.cls !== "B" && !isUnq) {
+        const chk = div.querySelector(`#mchk_${m.id}`);
+        const sld = div.querySelector(`#msld_${m.id}`);
+        const lbl = div.querySelector(`#mval_${m.id}`);
+        const isC = m.cls === "C";
+        chk.addEventListener("change", () => {
+          state.measureState[m.id].enabled = chk.checked;
+          sld.disabled = !chk.checked;
+          setPresetUI("custom");
+          runAndRender(true);
+        });
+        sld.addEventListener("input", () => {
+          const v = Number(sld.value);
+          state.measureState[m.id].val = isC ? v : v / 100.0;
+          lbl.textContent = isC ? v.toFixed(2) + " tCO2/ha/yr" : v.toFixed(0) + "%";
+          setPresetUI("custom");
+          runAndRender(false);
+        });
+        sld.addEventListener("change", () => runAndRender(true));
+      }
+    }
+    wrap.appendChild(pane);
+  }
+}
+
+function applyPreset(presetKey) {
+  setPresetUI(presetKey);
+  if (presetKey === "custom") return;
+  for (const m of CATALOGUE) {
+    if (m.cls === "B" || m.status === "UNQUANTIFIED") continue;
+    state.measureState[m.id].val = m.central;
+    if (presetKey === "quick") {
+      state.measureState[m.id].enabled = (m.tier === "Quick_Win");
+    } else if (presetKey === "quick_med") {
+      state.measureState[m.id].enabled = (m.tier === "Quick_Win" || m.tier === "Medium");
+    } else if (presetKey === "all_quant") {
+      state.measureState[m.id].enabled = true;
+    } else if (presetKey === "no_ppa") {
+      state.measureState[m.id].enabled = (m.id !== "A-02");
+    }
+  }
+  renderMeasures();
+  runAndRender(true);
+}
+
+function setPresetUI(presetKey) {
+  state.preset = presetKey;
+  document.querySelectorAll(".preset-btn").forEach(b => b.classList.toggle("active", b.dataset.preset === presetKey));
+  const map = { quick:"Quick wins only", quick_med:"Quick + medium", all_quant:"Everything quantified", no_ppa:"Without green PPA", custom:"Custom" };
+  document.getElementById("presetBadge").textContent = map[presetKey] || "Custom";
+}
+
+function readSettings() {
+  return {
+    dataset: document.getElementById("metaDataset").value.trim() || "Custom_Campus",
+    year: document.getElementById("metaYear").value.trim() || "FY2024-25",
+    statedTotal: Number(document.getElementById("metaStatedTotal").value),
+    headcount: Number(document.getElementById("metaHeadcount").value),
+    gridEf: getSelectedGridEf(),
+    gridEfKey: document.getElementById("gridEfSelect").value,
+    basis: document.getElementById("acctBasisSelect").value,
+    targetYear: Number(document.getElementById("targetYearSlider").value),
+    bidholiPct: Number(document.getElementById("bidholiShareSlider").value),
+    growthPct: Number(document.getElementById("growthSlider").value),
+    landHa: Number(document.getElementById("landExactInput").value || document.getElementById("landSlider").value)
+  };
+}
+
+let mcTimer = null;
+let pythonBackendAvailable = false;
+let lastMcCache = null;
+let analyzeSeq = 0;
+let analyzeAbort = null;
+let liveDebounce = null;
+
+function syncRowErrorsUI(rowErrorsMap = null) {
+  state.lines.forEach((ln, idx) => {
+    if (rowErrorsMap !== null) {
+      ln._error = rowErrorsMap[String(idx)] || "";
+    }
+    const errRow = document.getElementById(`rowErr_${idx}`);
+    const errMsg = document.getElementById(`rowErrMsg_${idx}`);
+    const dataRow = errRow ? errRow.previousElementSibling : null;
+    if (errRow && errMsg) {
+      errRow.style.display = ln._error ? "table-row" : "none";
+      errMsg.textContent = ln._error || "";
+      if (dataRow) dataRow.classList.toggle("row-err", Boolean(ln._error));
+    }
+  });
+}
+
+function updateLiveTotalBar(rebuiltSum, statedTotal) {
+  const diffPct = statedTotal > 0 ? Math.abs(rebuiltSum - statedTotal) / statedTotal * 100 : 100;
+  document.getElementById("liveTotalBar").innerHTML = `Rebuilt line sum: <strong>${fmt(rebuiltSum)}</strong> vs Stated: <strong>${fmt(statedTotal)}</strong> tCO2e`;
+  const mb = document.getElementById("totalMatchBadge");
+  if (diffPct <= 0.5) {
+    mb.className = "badge ok"; mb.textContent = `Match: ${diffPct.toFixed(2)}%`;
+  } else {
+    mb.className = "badge warn"; mb.textContent = `Diff >0.5%: ${diffPct.toFixed(2)}%`;
+  }
+}
+
+function showValidationFailure(errors, scrollToReport = false) {
+  const errBanner = document.getElementById("validationErrorBanner");
+  const resContent = document.getElementById("resultsContent");
+  errBanner.style.display = "block";
+  errBanner.innerHTML = `<strong>Input Validation Error — Computation Halted:</strong><br>` + errors.join("<br>");
+  resContent.style.opacity = "0.35";
+  const accData = document.getElementById("accData");
+  if (accData) accData.open = true;
+  const note = document.getElementById("runStatusNote");
+  if (note) note.innerHTML = `<span style="color:#dc2626;font-weight:700;">Blocked (${errors.length} error) — see red banner.</span>`;
+  if (scrollToReport) {
+    errBanner.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function renderComputedOutput(settings, primary, marketRes, locRes, efSweep, mc, sourceLabel, scrollToReport = false) {
+  document.getElementById("validationErrorBanner").style.display = "none";
+  document.getElementById("resultsContent").style.opacity = "1";
+  const rt = document.getElementById("reportTitleLine");
+  if (rt) rt.textContent = `${settings.dataset} — Mitigation & Net-Zero Report`;
+  const note = document.getElementById("runStatusNote");
+  if (note) {
+    const ts = new Date().toLocaleTimeString();
+    note.textContent = `Updated via ${sourceLabel} · ${ts}`;
+  }
+  if (scrollToReport) {
+    document.getElementById("reportStampBanner").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  // 1. KPIs & Class Blocks & Location vs Market comparison
+  const pctCut = primary.totalBaseline > 0 ? (primary.totAvoided.central / primary.totalBaseline * 100) : 0;
+  document.getElementById("kpiGrid").innerHTML = `
+    <div class="kpi-card"><div class="kpi-label">Baseline (${settings.year})</div><div class="kpi-val">${fmt(primary.totalBaseline)}</div><div class="kpi-sub">tCO2e/yr (Grid EF ${settings.gridEfKey} UNVERIFIED)</div></div>
+    <div class="kpi-card"><div class="kpi-label">Class A Avoided (${pctCut.toFixed(1)}%)</div><div class="kpi-val" style="color:var(--primary);">${fmt(primary.totAvoided.central)}</div><div class="kpi-sub">Range: ${fmt(primary.totAvoided.low)} – ${fmt(primary.totAvoided.high)} tCO2e/yr</div></div>
+    <div class="kpi-card"><div class="kpi-label">Post-Class-A Residual</div><div class="kpi-val">${fmt(primary.postAResidual.central)}</div><div class="kpi-sub">tCO2e/yr (${fmt(primary.postAResidual.opt)} – ${fmt(primary.postAResidual.cons)})</div></div>
+    <div class="kpi-card"><div class="kpi-label">Class C On-Campus Trees</div><div class="kpi-val" style="color:#16a34a;">${fmt(primary.classCFlux.central)}</div><div class="kpi-sub">tCO2/yr genuine flux (${settings.landHa.toFixed(3)} ha)</div></div>
+    <div class="kpi-card"><div class="kpi-label">External Removal Needed</div><div class="kpi-val" style="color:#dc2626;">${fmt(primary.extGap.central)}</div><div class="kpi-sub">tCO2e/yr for net zero (Target ${settings.targetYear})</div></div>
+  `;
+
+  document.getElementById("basisCompareBox").innerHTML = `
+    <div class="class-box" style="border-color:${settings.basis==='market'?'var(--primary)':'var(--border)'}">
+      <h4>Market-Based Accounting ${settings.basis==='market'?'<span class="badge ok">ACTIVE</span>':''}</h4>
+      <div>Green PPA (A-02) Credit: <strong>${fmt((marketRes.rankedA.find(x=>x.id==="A-02")||{avoidedCentral:0}).avoidedCentral)} tCO2e/yr</strong></div>
+      <div>Class A Cut: <strong>${fmt(marketRes.totAvoided.central)} tCO2e/yr</strong> | External Gap: <strong>${fmt(marketRes.extGap.central)} tCO2e/yr</strong></div>
+    </div>
+    <div class="class-box" style="border-color:${settings.basis==='location'?'var(--primary)':'var(--border)'}">
+      <h4>Location-Based Accounting ${settings.basis==='location'?'<span class="badge ok">ACTIVE</span>':''}</h4>
+      <div>Green PPA (A-02) Credit: <strong>0.00 tCO2e/yr</strong> (contractual PPA excluded)</div>
+      <div>Class A Cut: <strong>${fmt(locRes.totAvoided.central)} tCO2e/yr</strong> | External Gap: <strong>${fmt(locRes.extGap.central)} tCO2e/yr</strong></div>
+    </div>
+  `;
+
+  document.getElementById("classBlocks").innerHTML = `
+    <div class="class-box">
+      <h4>Class A: Emission Reductions</h4>
+      <div>Central Cut: <strong>${fmt(primary.totAvoided.central)} tCO2e/yr</strong> (${pctCut.toFixed(1)}%)</div>
+      <div>Bounds: ${fmt(primary.totAvoided.low)} (low) to ${fmt(primary.totAvoided.high)} (high)</div>
+    </div>
+    <div class="class-box">
+      <h4>Class B: Monitoring / MRV Only</h4>
+      <div>Direct Credit: <strong>0.00 tCO2e/yr</strong> (strictly locked)</div>
+      <div>${primary.classB.length} MRV measures (${primary.classB.map(x=>x.id).join(", ")})</div>
+    </div>
+    <div class="class-box">
+      <h4>Class C: Genuine On-Campus Sinks</h4>
+      <div>Annual Flux: <strong>${fmt(primary.classCFlux.central)} tCO2/yr</strong> (${fmt(primary.classCFlux.low)}–${fmt(primary.classCFlux.high)})</div>
+      <div>Kept strictly separate from standing C stock (t C)</div>
+    </div>
+  `;
+
+  // 2. Canvas Waterfall
+  drawWaterfall(primary);
+
+  // 3. Source-Line Table
+  let slHtml = `<thead><tr><th>Source Line</th><th>Scope</th><th class="num">Baseline</th><th>Best Measure</th><th class="num">Avoided Low</th><th class="num">Avoided Central</th><th class="num">Avoided High</th><th class="num">Residual (Cen)</th></tr></thead><tbody>`;
+  for (const r of primary.lineSummary) {
+    slHtml += `<tr><td><code>${r.source}</code></td><td>S${r.scope}</td><td class="num">${fmt(r.baseline)}</td><td><code>${r.bestId}</code></td><td class="num">${fmt(r.avoidedLow)}</td><td class="num"><strong>${fmt(r.avoidedCentral)}</strong></td><td class="num">${fmt(r.avoidedHigh)}</td><td class="num">${fmt(r.residualCentral)}</td></tr>`;
+  }
+  slHtml += `<tr class="total-row"><td colspan="2">TOTAL (Class A)</td><td class="num">${fmt(primary.totalBaseline)}</td><td>Sequential Waterfall</td><td class="num">${fmt(primary.totAvoided.low)}</td><td class="num">${fmt(primary.totAvoided.central)}</td><td class="num">${fmt(primary.totAvoided.high)}</td><td class="num">${fmt(primary.postAResidual.central)}</td></tr></tbody>`;
+  document.getElementById("sourceLineTable").innerHTML = slHtml;
+
+  // 4. Ordered Action Plan
+  let apHtml = `<thead><tr><th>Rank</th><th>Measure</th><th>Class</th><th>Line Hit</th><th class="num">Cut (tCO2e/yr)</th><th>Lead</th><th>HOW (Action)</th><th>Source &amp; Assumptions</th><th>Data Needed to Firm It Up</th></tr></thead><tbody>`;
+  primary.rankedA.forEach((r, i) => {
+    const assump = r.locationBlocked ? "Location-based = 0 credit" : `${(r.low*100).toFixed(0)}–${(r.sliderVal*100).toFixed(0)}–${(r.high*100).toFixed(0)}%`;
+    apHtml += `<tr><td><strong>${i+1}</strong></td><td><code>${r.id}</code> ${r.name}</td><td>A</td><td><code>${r.line}</code></td><td class="num"><strong>${fmt(r.avoidedCentral)}</strong></td><td>${r.lead} yr</td><td>${r.how}</td><td>${assump} | ${r.source}</td><td>${r.data}</td></tr>`;
+  });
+  for (const b of primary.classB) {
+    apHtml += `<tr><td>MRV</td><td><code>${b.id}</code> ${b.name}</td><td><strong>B</strong></td><td><code>${b.line}</code></td><td class="num"><strong>0.00</strong></td><td>${b.lead} yr</td><td>${b.how}</td><td>ZERO credit | ${b.source}</td><td>${b.data}</td></tr>`;
+  }
+  for (const c of primary.classC) {
+    apHtml += `<tr><td>Sink</td><td><code>${c.id}</code> ${c.name}</td><td><strong>C</strong></td><td><code>${c.line}</code></td><td class="num"><strong>${fmt(c.fluxCentral)} tCO2/yr</strong></td><td>${c.lead} yr</td><td>${c.how}</td><td>${c.source}</td><td>${c.data}</td></tr>`;
+  }
+  for (const u of primary.unquantified) {
+    apHtml += `<tr style="opacity:0.75;"><td>Dropped</td><td><code>${u.id}</code> ${u.name}</td><td>${u.cls}</td><td><code>${u.line}</code></td><td class="num">UNQUANTIFIED</td><td>${u.lead} yr</td><td>${u.how}</td><td>${u.source}</td><td>${u.data}</td></tr>`;
+  }
+  apHtml += `</tbody>`;
+  document.getElementById("actionPlanTable").innerHTML = apHtml;
+
+  // 5. Packages
+  let pkHtml = `<thead><tr><th>Package</th><th>Lead Window</th><th>Measures Included</th><th class="num">Package Cut (L / C / H)</th><th class="num">Cumulative Cut</th><th class="num">Residual After</th></tr></thead><tbody>`;
+  for (const p of primary.packages) {
+    pkHtml += `<tr><td><strong>${p.tier}</strong></td><td>${p.window}</td><td><code>${p.measures}</code></td><td class="num">${fmt(p.cutLow)} / <strong>${fmt(p.cutCentral)}</strong> / ${fmt(p.cutHigh)}</td><td class="num">${fmt(p.cumCutCentral)}</td><td class="num">${fmt(p.residualAfter)}</td></tr>`;
+  }
+  pkHtml += `</tbody>`;
+  document.getElementById("packagesTable").innerHTML = pkHtml;
+
+  // 7. Grid EF Sensitivity Table
+  let efHtml = `<thead><tr><th>Grid EF Candidate</th><th class="num">Baseline (tCO2e/yr)</th><th class="num">Class A Cut</th><th class="num">Post-Class-A Gap</th><th class="num">Class C (tCO2/yr)</th><th class="num">Ext. Removal Needed</th></tr></thead><tbody>`;
+  for (const e of efSweep) {
+    const activeRow = e.key === settings.gridEfKey ? ' style="background:var(--ok-bg);font-weight:700;"' : "";
+    efHtml += `<tr${activeRow}><td>${e.label}</td><td class="num">${fmt(e.res.totalBaseline)}</td><td class="num">${fmt(e.res.totAvoided.central)}</td><td class="num">${fmt(e.res.postAResidual.central)}</td><td class="num">${fmt(e.res.classCFlux.central)}</td><td class="num">${fmt(e.res.extGap.central)}</td></tr>`;
+  }
+  efHtml += `</tbody>`;
+  document.getElementById("efSensTable").innerHTML = efHtml;
+
+  // 6 & 8. Monte Carlo + Plain Explanation
+  if (mc) {
+    document.getElementById("mcProgressNote").textContent = `Completed 1,000 draws via ${sourceLabel} (deterministic seed 20261204) on active ${settings.basis}-based settings.`;
+    document.getElementById("mcTable").innerHTML = `
+      <thead><tr><th>Monte Carlo Scope</th><th class="num">P10 Total Cut</th><th class="num">P50 Total Cut</th><th class="num">P90 Total Cut</th><th class="num">P10 Residual Gap</th><th class="num">P50 Residual Gap</th><th class="num">P90 Residual Gap</th></tr></thead>
+      <tbody>
+        <tr><td>Fixed Grid EF (${settings.gridEfKey})</td><td class="num">${fmt(mc.fixedRed[0])}</td><td class="num"><strong>${fmt(mc.fixedRed[1])}</strong></td><td class="num">${fmt(mc.fixedRed[2])}</td><td class="num">${fmt(mc.fixedGap[0])}</td><td class="num"><strong>${fmt(mc.fixedGap[1])}</strong></td><td class="num">${fmt(mc.fixedGap[2])}</td></tr>
+        <tr><td>Joint Across All 5 Grid EFs</td><td class="num">${fmt(mc.jointRed[0])}</td><td class="num"><strong>${fmt(mc.jointRed[1])}</strong></td><td class="num">${fmt(mc.jointRed[2])}</td><td class="num">${fmt(mc.jointGap[0])}</td><td class="num"><strong>${fmt(mc.jointGap[1])}</strong></td><td class="num">${fmt(mc.jointGap[2])}</td></tr>
+      </tbody>
+    `;
+    const minB = Math.min(...efSweep.map(x => x.res.totalBaseline));
+    const maxB = Math.max(...efSweep.map(x => x.res.totalBaseline));
+    const top1 = primary.rankedA[0];
+    const top2 = primary.rankedA[1];
+    const dropIds = primary.unquantified.map(u => u.id).join(", ");
+    document.getElementById("plainExplanation").textContent =
+      `For dataset '${settings.dataset}' (${settings.year}, Bidholi attribution ${settings.bidholiPct}%, target year ${settings.targetYear}, growth ${settings.growthPct.toFixed(1)}%/yr, ${settings.basis}-based electricity accounting), ` +
+      `rebuilt baseline emissions equal ${fmt(primary.totalBaseline)} tCO2e/yr (spanning ${fmt(minB)} to ${fmt(maxB)} tCO2e/yr across the five unverified grid emission factors). ` +
+      `Applying all enabled quantified Class A measures sequentially without double-counting avoids ${fmt(primary.totAvoided.central)} tCO2e/yr (${pctCut.toFixed(1)}% of baseline; low-to-high range ${fmt(primary.totAvoided.low)} to ${fmt(primary.totAvoided.high)} tCO2e/yr), leaving a post-Class-A gap of ${fmt(primary.postAResidual.central)} tCO2e/yr. ` +
+      (top1 ? `The largest cut comes from ${top1.id} (${top1.name}) at ${fmt(top1.avoidedCentral)} tCO2e/yr` : "") +
+      (top2 ? `, followed by ${top2.id} (${top2.name}) at ${fmt(top2.avoidedCentral)} tCO2e/yr. ` : ". ") +
+      `All ${primary.classB.length} Class B monitoring measures carry strictly 0.00 tCO2e/yr credit, while Class C on-campus tree planting on ${settings.landHa.toFixed(3)} ha adds ${fmt(primary.classCFlux.central)} tCO2/yr of genuine sequestration flux (${fmt(primary.classCFlux.low)} to ${fmt(primary.classCFlux.high)} tCO2/yr), leaving ${fmt(primary.extGap.central)} tCO2e/yr needing external mitigation or removals. ` +
+      `Across 1,000 Monte Carlo draws including all five grid factors, total cuts span P10 = ${fmt(mc.jointRed[0])} to P90 = ${fmt(mc.jointRed[2])} tCO2e/yr (median P50 = ${fmt(mc.jointRed[1])}) and external removal need spans P10 = ${fmt(mc.jointGap[0])} to P90 = ${fmt(mc.jointGap[2])} tCO2e/yr (median P50 = ${fmt(mc.jointGap[1])}). ` +
+      `${primary.unquantified.length} measures (${dropIds}) remain dropped as unquantified pending primary records. Potential pathways only, not UPES commitments.`;
+  }
+
+  state.lastRun = { settings, primary, marketRes, locRes, efSweep, mc };
+}
+
+function runOfflineFallback(settings, withMC, scrollToReport = false) {
+  const val = validateAndParseLines();
+  syncRowErrorsUI(null);
+  const rebuiltSum = val.lines.reduce((a, x) => a + (isNaN(x.tco2e) ? 0 : x.tco2e), 0);
+  updateLiveTotalBar(rebuiltSum, settings.statedTotal);
+
+  if (!val.valid) {
+    showValidationFailure(val.errors, scrollToReport);
+    return;
+  }
+
+  const marketRes = evaluateModel(val.lines, settings, settings.gridEf, "market");
+  const locRes = evaluateModel(val.lines, settings, settings.gridEf, "location");
+  const primary = settings.basis === "location" ? locRes : marketRes;
+  const efSweep = GRID_EF_OPTIONS.map(o => ({ ...o, res: evaluateModel(val.lines, settings, o.val, settings.basis) }));
+
+  if (withMC || !lastMcCache) {
+    document.getElementById("mcProgressNote").textContent = "Running 1,000 Monte Carlo draws in standalone browser engine...";
+    clearTimeout(mcTimer);
+    mcTimer = setTimeout(() => {
+      lastMcCache = runMonteCarlo1000(val.lines, settings);
+      renderComputedOutput(settings, primary, marketRes, locRes, efSweep, lastMcCache, "Standalone Browser JS", scrollToReport);
+    }, 10);
+  } else {
+    renderComputedOutput(settings, primary, marketRes, locRes, efSweep, lastMcCache, "Standalone Browser JS", scrollToReport);
+  }
+}
+
+async function runViaPythonBackend(settings, withMC, scrollToReport = false) {
+  const seq = ++analyzeSeq;
+  if (analyzeAbort) analyzeAbort.abort();
+  analyzeAbort = new AbortController();
+  const needMC = Boolean(withMC || !lastMcCache);
+  if (needMC) {
+    document.getElementById("mcProgressNote").textContent = "Running sequential model + 1,000 Monte Carlo draws in Python backend...";
+  }
+  const localSum = state.lines.reduce((a, x) => a + (isNaN(Number(x.tco2e)) ? 0 : Number(x.tco2e)), 0);
+  updateLiveTotalBar(localSum, settings.statedTotal);
+
+  try {
+    const resp = await fetch("/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        metadata: settings,
+        lines: state.lines,
+        measureState: state.measureState,
+        withMC: needMC
+      }),
+      signal: analyzeAbort.signal
+    });
+    if (seq !== analyzeSeq) return;
+    const data = await resp.json();
+    updateLiveTotalBar(data.rebuiltSum || 0, settings.statedTotal);
+    syncRowErrorsUI(data.rowErrors || {});
+    if (!resp.ok || !data.valid) {
+      showValidationFailure(data.errors || ["Backend validation rejected inputs."], scrollToReport);
+      return;
+    }
+    if (data.mc) lastMcCache = data.mc;
+    renderComputedOutput(data.settings, data.primary, data.marketRes, data.locRes, data.efSweep, lastMcCache, "Python Backend (mitigation_advisor.py)", scrollToReport);
+  } catch (err) {
+    if (err.name === "AbortError" || seq !== analyzeSeq) return;
+    pythonBackendAvailable = false;
+    const b = document.getElementById("backendStatusBadge");
+    if (b) { b.className = "badge info"; b.textContent = "Mode: Offline JS Fallback (Python stopped)"; }
+    runOfflineFallback(settings, withMC, scrollToReport);
+  }
+}
+
+function runAndRender(withMC = true, scrollToReport = false) {
+  const settings = readSettings();
+  document.getElementById("stampDateText").textContent = new Date().toISOString().slice(0, 10);
+
+  const bText = settings.bidholiPct === 100
+    ? "Provisional, institution-wide basis (100% = Bidholi + Kandoli)"
+    : `Provisional Bidholi Fallback Allocation (${settings.bidholiPct}% of institution-wide data)`;
+  document.getElementById("stampBoundaryText").textContent = bText;
+  document.getElementById("topBoundaryBadge").textContent = settings.bidholiPct === 100 ? "Provisional, institution-wide basis" : `Bidholi fallback ${settings.bidholiPct}%`;
+
+  if (pythonBackendAvailable) {
+    clearTimeout(liveDebounce);
+    if (withMC) {
+      runViaPythonBackend(settings, true, scrollToReport);
+    } else {
+      liveDebounce = setTimeout(() => runViaPythonBackend(settings, false, scrollToReport), 45);
+    }
+    return;
+  }
+  runOfflineFallback(settings, withMC, scrollToReport);
+}
+
+// =========================================================================
+// BUTTON ACTIONS (WORKS FROM file:/// ON DISK)
+// =========================================================================
+function triggerDownload(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 250);
+}
+
+function parseCsvText(rawText) {
+  // RFC-4180 aware CSV line parser stripping UTF-8 BOM & normalizing headers
+  const text = String(rawText || "").replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [], cur = "", inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i], nxt = text[i + 1];
+    if (inQ) {
+      if (c === '"' && nxt === '"') { cur += '"'; i++; }
+      else if (c === '"') inQ = false;
+      else cur += c;
+    } else {
+      if (c === '"') inQ = true;
+      else if (c === ',') { row.push(cur); cur = ""; }
+      else if (c === '\r' && nxt === '\n') { row.push(cur); rows.push(row); row = []; cur = ""; i++; }
+      else if (c === '\n' || c === '\r') { row.push(cur); rows.push(row); row = []; cur = ""; }
+      else cur += c;
+    }
+  }
+  if (cur.length > 0 || row.length > 0) { row.push(cur); rows.push(row); }
+  if (!rows.length) return [];
+  const hdr = rows[0].map(h => h.trim().toLowerCase());
+  return rows.slice(1).filter(r => r.some(x => x.trim() !== "")).map(r => {
+    const obj = {};
+    hdr.forEach((h, idx) => obj[h] = (r[idx] || "").trim());
+    return obj;
+  });
+}
+
+// Wire controls
+document.getElementById("themeToggle").addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  document.getElementById("themeToggle").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+  if (state.lastRun) drawWaterfall(state.lastRun.primary);
+});
+
+document.getElementById("resetCaseABtn").addEventListener("click", () => {
+  state.lines = JSON.parse(JSON.stringify(UPES_CASE_A_LINES));
+  document.getElementById("metaDataset").value = "UPES_CaseA_FY2024_25";
+  document.getElementById("metaYear").value = "FY2024-25";
+  document.getElementById("metaStatedTotal").value = "8271.00";
+  document.getElementById("metaHeadcount").value = "18638";
+  document.getElementById("gridEfSelect").value = "0.9185";
+  document.getElementById("acctBasisSelect").value = "market";
+  document.getElementById("targetYearSlider").value = 2045;
+  document.getElementById("targetYearVal").textContent = "2045";
+  document.getElementById("bidholiShareSlider").value = 100;
+  document.getElementById("bidholiShareVal").textContent = "100%";
+  document.getElementById("growthSlider").value = 0;
+  document.getElementById("growthVal").textContent = "0.0%/yr";
+  document.getElementById("landSlider").value = 0.62645;
+  document.getElementById("landExactInput").value = 0.62645;
+  document.getElementById("landVal").textContent = "0.626 ha";
+  applyPreset("all_quant");
+  renderLinesTable();
+  runAndRender(true);
+});
+
+document.getElementById("csvFileInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const objs = parseCsvText(ev.target.result);
+      if (!objs.length) throw new Error("CSV has no data rows.");
+      const r0 = objs[0];
+      if (r0.year) document.getElementById("metaYear").value = r0.year;
+      document.getElementById("metaDataset").value = file.name.replace(/\.csv$/i, "");
+      if (r0.stated_total_tco2e) document.getElementById("metaStatedTotal").value = r0.stated_total_tco2e;
+      if (r0.headcount) document.getElementById("metaHeadcount").value = r0.headcount;
+      if (r0.available_land_ha) {
+        document.getElementById("landExactInput").value = r0.available_land_ha;
+        document.getElementById("landSlider").value = Math.min(17, Number(r0.available_land_ha) || 0);
+        document.getElementById("landVal").textContent = Number(r0.available_land_ha).toFixed(3) + " ha";
+      }
+      if (r0.target_year) {
+        document.getElementById("targetYearSlider").value = r0.target_year;
+        document.getElementById("targetYearVal").textContent = r0.target_year;
+      }
+      state.lines = objs.map(r => ({
+        source: r.source,
+        scope: Number(r.scope),
+        amount: r.activity_amount,
+        unit: r.unit,
+        ef: r.emission_factor,
+        ef_unit: r.ef_unit,
+        ef_source: r.ef_source || "User CSV",
+        tco2e: r.tco2e
+      }));
+      renderLinesTable();
+      runAndRender(true);
+    } catch (err) {
+      alert("Could not parse CSV: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+["metaDataset","metaYear","metaStatedTotal","metaHeadcount"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => runAndRender(false));
+});
+document.getElementById("gridEfSelect").addEventListener("change", () => runAndRender(true));
+document.getElementById("acctBasisSelect").addEventListener("change", () => runAndRender(true));
+
+document.getElementById("targetYearSlider").addEventListener("input", e => {
+  document.getElementById("targetYearVal").textContent = e.target.value;
+  runAndRender(false);
+});
+document.getElementById("bidholiShareSlider").addEventListener("input", e => {
+  document.getElementById("bidholiShareVal").textContent = e.target.value + "%";
+  runAndRender(false);
+});
+document.getElementById("growthSlider").addEventListener("input", e => {
+  document.getElementById("growthVal").textContent = Number(e.target.value).toFixed(1) + "%/yr";
+  runAndRender(false);
+});
+document.getElementById("landSlider").addEventListener("input", e => {
+  document.getElementById("landExactInput").value = e.target.value;
+  document.getElementById("landVal").textContent = Number(e.target.value).toFixed(3) + " ha";
+  runAndRender(false);
+});
+document.getElementById("landExactInput").addEventListener("input", e => {
+  const v = Number(e.target.value) || 0;
+  document.getElementById("landSlider").value = Math.min(17, Math.max(0, v));
+  document.getElementById("landVal").textContent = v.toFixed(3) + " ha";
+  runAndRender(false);
+});
+
+document.querySelectorAll(".preset-btn").forEach(btn => {
+  btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+});
+document.getElementById("advColsToggle").addEventListener("change", e => {
+  document.getElementById("linesTable").classList.toggle("simple-cols", !e.target.checked);
+});
+
+document.querySelectorAll("#measureFilterTabs .sub-tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeMeasureTab = btn.dataset.mtab;
+    document.querySelectorAll("#measureFilterTabs .sub-tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll("#measuresContainer .measure-pane").forEach(p => {
+      p.style.display = (p.dataset.mpane === activeMeasureTab) ? "block" : "none";
+    });
+  });
+});
+
+document.querySelectorAll(".res-tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.rtab;
+    document.querySelectorAll(".res-tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.getElementById("tabPanelOverview").classList.toggle("active", target === "overview");
+    document.getElementById("tabPanelPlan").classList.toggle("active", target === "plan");
+    document.getElementById("tabPanelMc").classList.toggle("active", target === "uncertainty");
+    if (target === "overview" && state.lastRun) drawWaterfall(state.lastRun.primary);
+  });
+});
+
+function closeMenus() {
+  document.querySelectorAll(".dropdown-menu").forEach(m => m.classList.remove("open"));
+}
+document.getElementById("exportMenuBtn").addEventListener("click", e => {
+  e.stopPropagation();
+  const dd = document.getElementById("exportDropdown");
+  const wasOpen = dd.classList.contains("open");
+  closeMenus();
+  if (!wasOpen) dd.classList.add("open");
+});
+document.getElementById("scenarioMenuBtn").addEventListener("click", e => {
+  e.stopPropagation();
+  const dd = document.getElementById("scenarioDropdown");
+  const wasOpen = dd.classList.contains("open");
+  closeMenus();
+  if (!wasOpen) dd.classList.add("open");
+});
+document.addEventListener("click", closeMenus);
+
+document.getElementById("runBigBtn").addEventListener("click", () => runAndRender(true, true));
+
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+document.getElementById("dlReportBtn").addEventListener("click", () => {
+  if (!state.lastRun) return;
+  const imgData = document.getElementById("waterfallCanvas").toDataURL("image/png");
+  const stamp = document.getElementById("reportStampBanner").outerHTML;
+  const sec1 = document.getElementById("sec1").outerHTML;
+  const sec3 = document.getElementById("sec3").outerHTML;
+  const sec4 = document.getElementById("sec4").outerHTML;
+  const sec5 = document.getElementById("sec5").outerHTML;
+  const sec6 = document.getElementById("sec6").outerHTML;
+  const sec7 = document.getElementById("sec7").outerHTML;
+  const sec8 = document.getElementById("sec8").outerHTML;
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Mitigation Report - ${state.lastRun.settings.dataset}</title><style>body{font-family:Segoe UI,Arial,sans-serif;max-width:1050px;margin:24px auto;padding:0 16px;color:#0f172a;}table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0;}th,td{border:1px solid #cbd5e1;padding:5px 7px;text-align:left;}th{background:#f1f5f9;}td.num,th.num{text-align:right;}.stamp-banner{background:#fffbeb;border:1px solid #f59e0b;padding:10px;border-radius:6px;font-weight:bold;margin-bottom:14px;}.kpi-grid,.class-grid,.side-by-side{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;}.kpi-card,.class-box{border:1px solid #cbd5e1;border-radius:6px;padding:8px 12px;flex:1;min-width:160px;}.plain-box{background:#f8fafc;border-left:4px solid #0f766e;padding:10px;}</style></head><body><h1>Campus Mitigation Advisor Report</h1>${stamp}${sec1}<h2>2. Waterfall Chart</h2><img src="${imgData}" style="max-width:100%;border:1px solid #cbd5e1;">${sec3}${sec4}${sec5}${sec6}${sec7}${sec8}</body></html>`;
+  triggerDownload(`${state.lastRun.settings.dataset}_Mitigation_Report.html`, html, "text/html;charset=utf-8");
+});
+
+document.getElementById("dlCsvBtn").addEventListener("click", () => {
+  if (!state.lastRun) return;
+  const r = state.lastRun.primary;
+  const lines = ["source,scope,baseline_tco2e,best_measure,avoided_low,avoided_central,avoided_high,residual_central"];
+  for (const row of r.lineSummary) {
+    lines.push([row.source, row.scope, row.baseline.toFixed(2), row.bestId, row.avoidedLow.toFixed(2), row.avoidedCentral.toFixed(2), row.avoidedHigh.toFixed(2), row.residualCentral.toFixed(2)].join(","));
+  }
+  lines.push(["TOTAL_CLASS_A", "1+2+3", r.totalBaseline.toFixed(2), "Sequential", r.totAvoided.low.toFixed(2), r.totAvoided.central.toFixed(2), r.totAvoided.high.toFixed(2), r.postAResidual.central.toFixed(2)].join(","));
+  lines.push(["CLASS_C_ON_CAMPUS", "Sink", "0.00", "C-01", r.classCFlux.low.toFixed(2), r.classCFlux.central.toFixed(2), r.classCFlux.high.toFixed(2), r.extGap.central.toFixed(2)].join(","));
+  triggerDownload(`${state.lastRun.settings.dataset}_Results.csv`, lines.join("\n"), "text/csv;charset=utf-8");
+});
+
+document.getElementById("dlJsonBtn").addEventListener("click", () => {
+  if (!state.lastRun) return;
+  triggerDownload(`${state.lastRun.settings.dataset}_Results.json`, JSON.stringify(state.lastRun, null, 2), "application/json;charset=utf-8");
+});
+
+document.getElementById("saveScenarioBtn").addEventListener("click", () => {
+  const payload = {
+    saved_at: new Date().toISOString(),
+    settings: readSettings(),
+    preset: state.preset,
+    measureState: state.measureState,
+    lines: state.lines
+  };
+  triggerDownload(`${payload.settings.dataset}_Scenario.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+});
+
+document.getElementById("loadScenarioInput").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!data.settings || !data.lines || !data.measureState) throw new Error("Invalid scenario JSON.");
+      document.getElementById("metaDataset").value = data.settings.dataset;
+      document.getElementById("metaYear").value = data.settings.year;
+      document.getElementById("metaStatedTotal").value = data.settings.statedTotal;
+      document.getElementById("metaHeadcount").value = data.settings.headcount;
+      document.getElementById("gridEfSelect").value = data.settings.gridEfKey || "0.9185";
+      document.getElementById("acctBasisSelect").value = data.settings.basis || "market";
+      document.getElementById("targetYearSlider").value = data.settings.targetYear || 2045;
+      document.getElementById("targetYearVal").textContent = data.settings.targetYear || 2045;
+      document.getElementById("bidholiShareSlider").value = data.settings.bidholiPct || 100;
+      document.getElementById("bidholiShareVal").textContent = (data.settings.bidholiPct || 100) + "%";
+      document.getElementById("growthSlider").value = data.settings.growthPct || 0;
+      document.getElementById("growthVal").textContent = Number(data.settings.growthPct || 0).toFixed(1) + "%/yr";
+      document.getElementById("landExactInput").value = data.settings.landHa;
+      document.getElementById("landSlider").value = Math.min(17, data.settings.landHa || 0);
+      document.getElementById("landVal").textContent = Number(data.settings.landHa || 0).toFixed(3) + " ha";
+      state.lines = data.lines;
+      state.measureState = data.measureState;
+      setPresetUI(data.preset || "custom");
+      renderLinesTable();
+      renderMeasures();
+      runAndRender(true);
+    } catch (err) {
+      alert("Could not load scenario: " + err.message);
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = "";
+});
+
+// Boot
+async function bootApp() {
+  renderLinesTable();
+  renderMeasures();
+  const badge = document.getElementById("backendStatusBadge");
+  if (window.location.protocol.startsWith("http")) {
+    try {
+      const resp = await fetch("/api/health", { cache: "no-store" });
+      if (resp.ok) {
+        const h = await resp.json();
+        if (h.ok) {
+          pythonBackendAvailable = true;
+          badge.className = "badge ok";
+          badge.textContent = "Backend: Python Connected (mitigation_advisor.py)";
+        }
+      }
+    } catch (_) {
+      pythonBackendAvailable = false;
+    }
+  }
+  if (!pythonBackendAvailable) {
+    badge.className = "badge info";
+    badge.textContent = "Mode: Standalone Browser (Offline JS)";
+  }
+  runAndRender(true);
+}
+bootApp();
+</script>
+</body>
+</html>

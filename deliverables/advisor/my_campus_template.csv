@@ -1,0 +1,11 @@
+year,campus_name,headcount,floor_area_m2,stated_total_tco2e,grid_ef_choice,target_year,budget_limit_inr,available_land_ha,source,scope,activity_amount,unit,emission_factor,ef_unit,ef_source,tco2e
+,,,,,,,,,electricity,2,,kWh,,tCO2e/kWh,,
+,,,,,,,,,lpg,1,,kg,,tCO2e/kg,,
+,,,,,,,,,diesel,1,,L,,tCO2e/L,,
+,,,,,,,,,refrigerants,1,,kg,,tCO2e/kg,,
+,,,,,,,,,vehicles,1,,L,,tCO2e/L,,
+,,,,,,,,,commuting,3,,tCO2e,1.0,tCO2e/tCO2e,,
+,,,,,,,,,food,3,,tCO2e,1.0,tCO2e/tCO2e,,
+,,,,,,,,,waste,3,,MT,,tCO2e/MT,,
+,,,,,,,,,business_travel,3,,tCO2e,1.0,tCO2e/tCO2e,,
+,,,,,,,,,capital_goods,3,,tCO2e,1.0,tCO2e/tCO2e,,

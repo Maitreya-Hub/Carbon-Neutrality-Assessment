@@ -1,0 +1,128 @@
+{
+  "metadata": {
+    "dataset_name": "UPES_CaseA_FY2024_25_Institution_Wide",
+    "year": "FY2024-25",
+    "campus_name": "UPES Institution-Wide (Bidholi + Kandoli, Provisional Basis)",
+    "headcount": 18638,
+    "floor_area_m2": null,
+    "stated_total_tco2e": 8271.00,
+    "grid_ef_choice": 0.9184871078598846,
+    "grid_ef_label": "0.9185_implied (4570.30 / 4975.9 MWh)",
+    "target_year": 2045,
+    "budget_limit_inr": null,
+    "available_land_ha": 0.62645,
+    "data_status": "PROVISIONAL INSTITUTION-WIDE PUBLISHED INVENTORY (NOT BIDHOLI-ONLY REAL DATA)"
+  },
+  "emission_lines": [
+    {
+      "source": "electricity",
+      "scope": 2,
+      "activity_amount": 4975900.0,
+      "unit": "kWh",
+      "emission_factor": 0.0009184871078598846,
+      "ef_unit": "tCO2e/kWh",
+      "ef_source": "UPES-GHG-Report 2024-25.pdf pp.14,32 (states 0.919 CEA v19.0 CB; exact 4,570.30/4,975.9 MWh implied)",
+      "tco2e": 4570.30
+    },
+    {
+      "source": "lpg",
+      "scope": 1,
+      "activity_amount": 100167.79,
+      "unit": "kg_implied",
+      "emission_factor": 0.00298,
+      "ef_unit": "tCO2e/kg",
+      "ef_source": "UPES-GHG-Report 2024-25.pdf pp.12,32 (GHG Platform India 2019: 2.98 kg/kg)",
+      "tco2e": 298.50
+    },
+    {
+      "source": "diesel",
+      "scope": 1,
+      "activity_amount": 0.0,
+      "unit": "L",
+      "emission_factor": 0.00266,
+      "ef_unit": "tCO2e/L",
+      "ef_source": "UPES-GHG-Report 2024-25.pdf omits DG sets (0 reported vs Audit 124,100 L Apr-Mar = 330.30 tCO2e)",
+      "tco2e": 0.00
+    },
+    {
+      "source": "refrigerants",
+      "scope": 1,
+      "activity_amount": 11.41,
+      "unit": "kg_HFC32_eq_implied",
+      "emission_factor": 0.771,
+      "ef_unit": "tCO2e/kg",
+      "ef_source": "UPES-GHG-Report 2024-25.pdf pp.11,32 (IPCC AR6 HFC-32 GWP=771; 5% screening)",
+      "tco2e": 8.80
+    },
+    {
+      "source": "vehicles",
+      "scope": 1,
+      "activity_amount": 23.50,
+      "unit": "tCO2e_reported",
+      "emission_factor": 1.0,
+      "ef_unit": "tCO2e/tCO2e",
+      "ef_source": "UPES-GHG-Report 2024-25.pdf pp.12,32 (India Default V1.0 x GLEC v3.01 WTW + MAC)",
+      "tco2e": 23.50
+    },
+    {
+      "source": "fire_suppression",
+      "scope": 1,
+      "activity_amount": 2.70,
+      "unit": "tCO2e_reported",
+      "emission_factor": 1.0,
+      "ef_unit": "tCO2e/tCO2e",
+      "ef_source": "UPES-GHG-Report 2024-25.pdf pp.11,32 (IPCC AR6 HCFC-123 GWP=90 / FK-5-1-12 <1)",
+      "tco2e": 2.70
+    },
+    {
+      "source": "commuting",
+      "scope": 3,
+      "activity_amount": 1829.80,
+      "unit": "tCO2e_reported",
+      "emission_factor": 1.0,
+      "ef_unit": "tCO2e/tCO2e",
+      "ef_source": "UPES-GHG-Report 2024-25.pdf p.15,33 (Emp 809.60 + Stu 1,020.20)",
+      "tco2e": 1829.80
+    },
+    {
+      "source": "food",
+      "scope": 3,
+      "activity_amount": 604.60,
+      "unit": "tCO2e_reported",
+      "emission_factor": 1.0,
+      "ef_unit": "tCO2e/tCO2e",
+      "ef_source": "UPES-GHG-Report 2024-25.pdf pp.15,34 (EAI 2023 diet EFs)",
+      "tco2e": 604.60
+    },
+    {
+      "source": "waste",
+      "scope": 3,
+      "activity_amount": 33.90,
+      "unit": "tCO2e_reported_incl_0.1_rounding",
+      "emission_factor": 1.0,
+      "ef_unit": "tCO2e/tCO2e",
+      "ef_source": "UPES-GHG-Report 2024-25.pdf pp.15,34 (33.8 + 0.1 table rounding residue to match 3,367.20 S3)",
+      "tco2e": 33.90
+    },
+    {
+      "source": "business_travel",
+      "scope": 3,
+      "activity_amount": 35.70,
+      "unit": "tCO2e_reported",
+      "emission_factor": 1.0,
+      "ef_unit": "tCO2e/tCO2e",
+      "ef_source": "UPES-GHG-Report 2024-25.pdf pp.15,33 (Road business travel)",
+      "tco2e": 35.70
+    },
+    {
+      "source": "capital_goods",
+      "scope": 3,
+      "activity_amount": 863.20,
+      "unit": "tCO2e_reported",
+      "emission_factor": 1.0,
+      "ef_unit": "tCO2e/tCO2e",
+      "ef_source": "UPES-GHG-Report 2024-25.pdf pp.15,33 (US EPA Supply Chain v1.3)",
+      "tco2e": 863.20
+    }
+  ]
+}

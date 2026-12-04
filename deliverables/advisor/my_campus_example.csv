@@ -1,0 +1,11 @@
+year,campus_name,headcount,floor_area_m2,stated_total_tco2e,grid_ef_choice,target_year,budget_limit_inr,available_land_ha,source,scope,activity_amount,unit,emission_factor,ef_unit,ef_source,tco2e
+FY2025-26,"Sample Campus",5000,25000,2500.00,0.727,2045,,1.00,electricity,2,2000000,kWh,0.000727,tCO2e/kWh,"CEA v20.0",1454.00
+FY2025-26,"Sample Campus",5000,25000,2500.00,0.727,2045,,1.00,lpg,1,30000,kg,0.00298,tCO2e/kg,"GHG Platform India 2019",89.40
+FY2025-26,"Sample Campus",5000,25000,2500.00,0.727,2045,,1.00,diesel,1,20000,L,0.00266,tCO2e/L,"Default Diesel Factor",53.20
+FY2025-26,"Sample Campus",5000,25000,2500.00,0.727,2045,,1.00,refrigerants,1,40,kg,2.256,tCO2e/kg,"IPCC AR6 R-410A",90.24
+FY2025-26,"Sample Campus",5000,25000,2500.00,0.727,2045,,1.00,vehicles,1,5000,L,0.00266,tCO2e/L,"Fleet Diesel Log",13.30
+FY2025-26,"Sample Campus",5000,25000,2500.00,0.727,2045,,1.00,commuting,3,400.00,tCO2e,1.0,tCO2e/tCO2e,"Campus Commute Survey",400.00
+FY2025-26,"Sample Campus",5000,25000,2500.00,0.727,2045,,1.00,food,3,150.00,tCO2e,1.0,tCO2e/tCO2e,"Canteen Meal Log",150.00
+FY2025-26,"Sample Campus",5000,25000,2500.00,0.727,2045,,1.00,waste,3,40,MT,0.580,tCO2e/MT,"US EPA Landfill Average",23.20
+FY2025-26,"Sample Campus",5000,25000,2500.00,0.727,2045,,1.00,business_travel,3,26.66,tCO2e,1.0,tCO2e/tCO2e,"Admin Travel Log",26.66
+FY2025-26,"Sample Campus",5000,25000,2500.00,0.727,2045,,1.00,capital_goods,3,200.00,tCO2e,1.0,tCO2e/tCO2e,"Procurement CapEx Log",200.00
