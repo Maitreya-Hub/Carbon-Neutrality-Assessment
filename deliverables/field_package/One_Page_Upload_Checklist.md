@@ -1,0 +1,18 @@
+# One-Page Checklist: Files You Must Upload Before Phase 7+
+
+| # | File Needed | Priority | Exact Source / Where to Download or Obtain | What It Unlocks |
+| :-: | :--- | :---: | :--- | :--- |
+| **1** | **Global Wood Density Database (`GlobalWoodDensityDatabase.xls`)** | **Critical** | Dryad Digital Repository (`Zanne et al., 2009`, `DOI: 10.5061/dryad.234`): [https://doi.org/10.5061/dryad.234](https://doi.org/10.5061/dryad.234) (Open access ZIP/XLS download) | Upgrades all 31 dicots from `UNVERIFIED-PRIMARY` to matched Species/Genus/Family + `Tropical Asia` GWDD values. |
+| **2** | **UPES RISE Center Climate Action Plan (FY2024–25)** | **Critical** | **UPES RISE Center** (send `UPES_Data_Request_Letter_and_Table.md` — remember existing workspace PDF has a mismatched filename containing *Upadhyay et al., 2025*) | Verifies Bidholi boundary, IPCC AR5/AR6 GWP basis, & resolves `R-07` Scope 1/2 discrepancy. |
+| **3** | **Bidholi Utility, Refrigerant, Solar & Area Files** | **Critical** | **UPES Estate / Facilities / Registrar / HR** (via `REQ-02` to `REQ-08`) | Replaces `SYNTHETIC` emissions/area placeholders with real `Import_Emissions_Baseline_TEMPLATE.csv` inputs. |
+| **4** | **Pilot-Walk Tally & Timed Speed Sheet** | **Critical** | Your 1-day campus walk (`Pilot_Walk_Recording_Sheet.csv`) | Measures real stem count $N$ & daily pace $r$ to lock census crew size & field dates. |
+| **5** | **Earlier Class Tree Survey (PDF / Excel)** | **High** | Course archive / Department / Mentor (`R-02` — species & zone checklist only, never data) | Cross-checks campus species list before Time-1 census. |
+| **6** | **Goodman et al. (2013) — Palm Allometry PDF** | **High** | *Forest Ecology and Management* 310: 994–1004, `DOI: 10.1016/j.foreco.2013.09.045` (UPES ScienceDirect / White Rose ePrints: search *"Goodman Phillips Amazon palm biomass whiterose"*) | Unlocks exact palm equations (`EQ-06`) for *Roystonea* & *Phoenix* (currently `HELD`). |
+| **7** | **Kaushal et al. (2022) — 7 Indian Bamboo Species PDF** | **High** | *Scientific Reports* 12, **Open Access**: [https://doi.org/10.1038/s41598-022-11394-3](https://doi.org/10.1038/s41598-022-11394-3) | Unlocks Himalayan foothill bamboo culm equations (`EQ-07`, currently `HELD`). |
+| **8** | **Kaushal et al. (2016) — *D. strictus* Doon Valley PDF** | **Medium** | *Acta Ecologica Sinica*, `DOI: 10.1016/j.chnaes.2016.07.003` (UPES ScienceDirect / ICAR-IISWC Dehradun repository) | Unlocks exact Doon Valley bamboo biomass & `C-02` annual rate page/table. |
+| **9** | **Yuen et al. (2017) — Bamboo Carbon Review PDF** | **Medium** | *Forest Ecology and Management*, `DOI: 10.1016/j.foreco.2017.01.017` (UPES ScienceDirect / Google Scholar) | Secondary structural comparison for bamboo clumps & culm C fraction. |
+| **10** | **Cairns et al. (1997) — Root Biomass Allocation PDF** | **Medium** | *Oecologia* 111: 1–11, `DOI: 10.1007/s004420050201` (SpringerLink / USFS Treesearch) | Verifies Table 3 p. 8 continuous RBD regression coefficients. |
+| **11** | **Mokany et al. (2006) — Root:Shoot Ratios PDF** | **Medium** | *Global Change Biology* 12(1): 84–96, `DOI: 10.1111/j.1365-2486.2005.001043.x` (Wiley / CSIRO / Scholar) | Verifies exact sub-tables across pp. 87–91 & woodland/non-forest R:S bounds. |
+| **12** | **Chave et al. (2005) — Pan-Tropical Allometry PDF** | **Low–Med** | *Oecologia* 145: 87–99, `DOI: 10.1007/s00442-005-0100-x` (SpringerLink / PubMed Central / Scholar) | Verifies exact Dry Forest $(\ln D)^3$ term (`-0.0281`, fixing Salunkhe 2023 `-0.281` typo). |
+
+*(Note: Upload items **1, 4, 5, 6, 7** first if prioritizing speed — items **6 & 7** unlock your non-dicot census calculations immediately, and items **1–4** are required to run `-DataMode REAL_VERIFIED`.)*

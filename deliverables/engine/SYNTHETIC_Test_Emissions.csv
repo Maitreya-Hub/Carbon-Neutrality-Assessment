@@ -1,0 +1,8 @@
+Source_ID,Data_Origin_Flag,Source_Name,Scope_GHG,Activity_Unit,Annual_Activity_Base,Unit_EF_tCO2e_per_Unit,IPCC_AR_Basis,Baseline_tCO2e_yr,Electrification_Coupled_Load_MWh_per_Unit,Notes
+SRC-GRID,SYNTHETIC_TEST_DATA,"Grid Electricity (Synthetic 65% Bidholi proxy)",Scope_2_Location,MWh,3752.7,0.727,N/A_CO2,2728.21,0.000,"SYNTHETIC proxy: ~65% of 4197 tCO2e / 0.727 MWh; dynamically declines via EF_grid(t)"
+SRC-REFRIG,SYNTHETIC_TEST_DATA,"HVAC Refrigerants (Synthetic 65% proxy)",Scope_1_Provisional,kg_R410A_eq,346.6,2.256,AR6_SYNTHETIC_ASSUMED,781.93,0.000,"SYNTHETIC proxy: AR basis DATA REQUIRED in real RISE report"
+SRC-LPG,SYNTHETIC_TEST_DATA,"Hostel & Canteen LPG (Synthetic 65% proxy)",Scope_1_Provisional,tCO2e_eq,319.15,1.000,N/A_Combustion,319.15,1.450,"SYNTHETIC proxy; switching 1 tCO2e LPG to electric induction adds ~1.45 MWh/tCO2e (efficiency-adjusted)"
+SRC-DG,SYNTHETIC_TEST_DATA,"Diesel Generators (Synthetic 65% proxy)",Scope_1_Provisional,tCO2e_eq,241.15,1.000,N/A_Combustion,241.15,1.100,"SYNTHETIC proxy; BESS/grid shift adds coupled recharge kWh"
+SRC-VEH,SYNTHETIC_TEST_DATA,"Campus Vehicles (Synthetic 65% proxy)",Scope_1_Provisional,tCO2e_eq,13.00,1.000,N/A_Combustion,13.00,1.250,"SYNTHETIC proxy; EV conversion adds coupled kWh to grid load"
+SRC-AIR,SYNTHETIC_TEST_DATA,"Air Travel (Synthetic 65% proxy)",Scope_3,tCO2e_eq,59.80,1.000,N/A_Combustion,59.80,0.000,"SYNTHETIC proxy; excluded from local grid waterfall"
+SRC-UNITEM,SYNTHETIC_TEST_DATA,"Unitemised Institutional Residual (Synthetic 65% proxy)",Unclassified_Scope3_Dominant,tCO2e_eq,1233.05,1.000,UNKNOWN,1233.05,0.000,"SYNTHETIC proxy for unitemised ~1897 tCO2e; real breakdown DATA REQUIRED"

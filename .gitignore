@@ -1,0 +1,25 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Secrets & environment variables (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# IDE & OS temporary files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+~$*
+
+# Transient scratch / test artifacts
+_tmp_*
+*.log

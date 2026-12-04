@@ -1,0 +1,6 @@
+"Output_Flag","Stratum","CO2_Stock_tCO2","Annual_Seq_tCO2_yr","Notes"
+"SYNTHETIC_TEST_OUTPUT_DO_NOT_CITE","Live_Tree_Main_DBH_ge_5cm","8.7666","Included_in_Live_Total","Chave 2014 Eq.4 / Eq.7"
+"SYNTHETIC_TEST_OUTPUT_DO_NOT_CITE","Live_Sapling_1_to_4.9cm","0.0104","Included_in_Live_Total","Nogueira Jr 2014 Eq.5 separate stratum"
+"SYNTHETIC_TEST_OUTPUT_DO_NOT_CITE","TOTAL_LIVE_WOODY_CHECK","8.777","0.314","Exact sum of Live_Tree_Main + Live_Sapling"
+"SYNTHETIC_TEST_OUTPUT_DO_NOT_CITE","Dead_Standing_Necromass","0.4332","0","Separate pool; never in live S(t)"
+"SYNTHETIC_TEST_OUTPUT_DO_NOT_CITE","Held_NonDicots_Pending_PDF_Area","HELD","HELD","Palms=2; Bamboo=1; ClimberAreas=1"

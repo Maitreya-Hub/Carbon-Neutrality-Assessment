@@ -1,0 +1,7 @@
+Scenario_ID,Scenario_Name,Grid_Eff_Max_A03,Solar_PV_Share_of_BaseKWh_A01,Green_PPA_Share_of_Resid_A02,Refrig_Abatement_Max_A04,LPG_Thermal_Electrif_Max_A05,DG_Displacement_Max_A06,Vehicle_EV_Max_A07,Scope3_Abatement_Max,Ramp_End_Year,Use_Planting_C01,External_Offset_Start_Year,External_Offset_Share_Max,Notes
+SCEN-BAU,"SYNTHETIC_BAU_Reference",0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,2060,"N",2061,0.00,"Baseline emissions grow/hold; only grid EF(t) follows background decay; existing veg only"
+SCEN-E1,"SYNTHETIC_E1_Eff_and_Solar",0.20,0.25,0.00,0.30,0.15,0.20,0.30,0.00,2035,"N",2061,0.00,"Step 1 Eff + Step 2a Solar PV + leak control; no external PPA or new planting"
+SCEN-E2,"SYNTHETIC_E2_Deep_Decarb_Grid_Fuel",0.25,0.25,0.90,0.75,0.70,0.75,0.90,0.50,2040,"N",2061,0.00,"Full sequential waterfall: Eff -> Solar -> 90% Residual PPA -> Electrification/Low-GWP; R=0"
+SCEN-S1,"SYNTHETIC_S1_Bio_Planting_Only",0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,2040,"Y",2061,0.00,"Biological C-01 planting on 10% unbuilt land + BAU emissions; tests physical offset ceiling"
+SCEN-COMB-ON,"SYNTHETIC_Combined_OnCampus_R0",0.25,0.25,0.90,0.75,0.70,0.75,0.90,0.50,2040,"Y",2061,0.00,"Deep Decarb + Native Planting; tests On-Campus Net(t) = E(t) - S(t) with R = 0"
+SCEN-COMB-EXT,"SYNTHETIC_Combined_With_External_R",0.25,0.25,0.90,0.75,0.70,0.75,0.90,0.50,2040,"Y",2035,1.00,"Deep Decarb + Native Planting + External verified removals R(t) on residual; tests Net(t) = 0"

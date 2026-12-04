@@ -1,0 +1,8 @@
+Check_ID,Module,Key_Field_1,Key_Val_1,Key_Field_2,Key_Val_2,Metric_Column,Expected_Value,Tolerance,Unit
+REG-01,PHASE6_TREE,Tag_ID,SYN-001,Stem_Number,1,AGB_t1_kg,323.08,0.005,kg
+REG-02,PHASE6_TREE,Tag_ID,SYN-001,Stem_Number,1,BGB_t1_kg,80.77,0.005,kg
+REG-03,PHASE6_TREE,Tag_ID,SYN-001,Stem_Number,1,C_stock_tC,0.1898,0.0001,t C
+REG-04,PHASE6_TREE,Tag_ID,SYN-001,Stem_Number,1,CO2_stock_tCO2,0.696,0.0005,tCO2
+REG-05,T5_TRAJ,Scenario_ID,SCEN-E2,Year,2030,EF_Grid_tCO2_MWh,0.6179,0.0001,tCO2/MWh
+REG-06,T5_TRAJ,Scenario_ID,SCEN-E2,Year,2030,Resid_Fossil_MWh,2314.49,0.01,MWh
+REG-07,T5_TRAJ,Scenario_ID,SCEN-E2,Year,2030,E_t_tCO2e,3538.54,0.01,tCO2e

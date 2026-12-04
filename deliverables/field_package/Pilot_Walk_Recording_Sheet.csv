@@ -1,0 +1,10 @@
+Zone_ID,Zone_Name,Walk_Start_Time,Walk_End_Time,Est_Tree_Main_ge_5cm,Est_Sapling_1_to_4_9cm,Est_Palm_Count,Est_Bamboo_Clumps,Est_Area_Patches_m2,Est_Pct_Winter_Leafoff,Unlisted_Species_Observed,Timed_Calibration_Stems_60min,Hazards_Terrain_Wires_Dogs_Wasps,Access_Restrictions_or_Approvals_Needed,Notes
+Z01,"Main Gate & Admin Lawns",,,,,,,,,,,,,,,
+Z02,"Academic Blocks A-D Courtyards",,,,,,,,,,,,,,,
+Z03,"Library, Auditorium & Amphitheatre",,,,,,,,,,,,,,,
+Z04,"Main Internal Road Avenues",,,,,,,,,,,,,,,
+Z05,"Wooded / Semi-Natural Campus Patches",,,,,,,,,,,,,,,
+Z06,"Sports Complex, Grounds & Edges",,,,,,,,,,,,,,,
+Z07,"Hostels, Dining & Residential Blocks",,,,,,,,,,,,,,,
+Z08,"Perimeter Slopes, Nala & Steep Buffers",,,,,,,,,,,,,,,
+Z09,"Parking, Utilities, STP & Nursery",,,,,,,,,,,,,,,

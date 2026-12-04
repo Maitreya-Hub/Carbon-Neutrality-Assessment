@@ -1,0 +1,8 @@
+name,range,reqs,base_net40,low_net40,high_net40,oat_swing_net40,ny_low,ny_high,oat_swing_ny_yrs,Data_Status,Global_Mean_Net40,Global_SD_Net40,Sobol_S1_Net40_Pct,Sobol_ST_Net40_Pct,Sobol_S1_NY_Pct,Sobol_ST_NY_Pct,Pct_Draws_Neutral_Cap2k,Priority_Rank_By_ST_Net40
+Reduction_Delay,0 yr (2040) vs +5 yr vs +10 yr ramp,REQ-01(d) (CAP schedule / financing),4556.96,3481.69,5904.94,2423.25,>2060,>2060,0,NOT REAL DATA - PROVISIONAL,5249.23,1569.91,75.04,66.08,0.0,0.0,0.0,1
+Headcount_Growth,0.0% to 3.0% /yr,REQ-06 (Campus headcount & growth),4556.96,3811.96,5473.15,1661.19,>2060,>2060,0,NOT REAL DATA - PROVISIONAL,5249.23,1569.91,11.87,16.39,0.0,0.0,0.0,2
+Scope1_Treatment,"Case A (333.50) vs Case B Hybrid (2,043.79)","REQ-01(a), REQ-03, REQ-04 (DG/LPG/Refrig)",4556.96,4556.96,5710.99,1154.04,>2060,>2060,0,NOT REAL DATA - PROVISIONAL,5249.23,1569.91,12.97,15.11,0.0,0.0,0.0,3
+Scope3_Abatement,0% vs 50% recurring S3 cut,"REQ-02(b), REQ-01(d) (Commute/Food levers)",4556.96,4035.19,5078.72,1043.53,>2060,>2060,0,NOT REAL DATA - PROVISIONAL,5249.23,1569.91,7.4,4.45,0.0,0.0,0.0,4
+CapGoods_Treatment,685 const / 863.2 flat / 863.2 scaled,REQ-02(b) (CapGoods policy & spend),4556.96,4378.76,4772.96,394.2,>2060,>2060,0,NOT REAL DATA - PROVISIONAL,5249.23,1569.91,1.54,1.29,0.0,0.0,0.0,5
+Grid_EF0,0.710 to 0.919 tCO2/MWh,"REQ-01(b), REQ-02(a), CEA PDFs",4556.96,4434.25,4661.21,226.96,>2060,>2060,0,NOT REAL DATA - PROVISIONAL,5249.23,1569.91,0.17,0.33,0.0,0.0,0.0,6
+Tree_Placeholder,10 to 100 tCO2/yr existing sink,REQ-07 & Time-1/Time-2 field census,4556.96,4481.96,4571.96,90.0,>2060,>2060,0,NOT REAL DATA - PROVISIONAL,5249.23,1569.91,0.04,0.03,0.0,0.0,0.0,7
