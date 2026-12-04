@@ -41,12 +41,22 @@ ADVISOR_DIR = DELIVERABLES_DIR / "advisor"
 ENGINE_DIR = DELIVERABLES_DIR / "engine"
 OUTPUTS_DIR = DELIVERABLES_DIR / "outputs"
 
-for _p in (str(ADVISOR_DIR), str(ENGINE_DIR)):
+for _p in (str(ADVISOR_DIR), str(ENGINE_DIR), str(BASE_DIR)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-import mitigation_advisor as adv  # noqa: E402
-import run_carbon_balance_engine as cb_eng  # noqa: E402
+try:
+    import mitigation_advisor as adv  # noqa: E402
+    import run_carbon_balance_engine as cb_eng  # noqa: E402
+except ModuleNotFoundError as exc:
+    st.error(
+        f"**Deployment Missing Subfolders (`{exc.name}` not found)**\n\n"
+        f"`app.py` expects the `deliverables/` folder (`deliverables/advisor/mitigation_advisor.py` and "
+        f"`deliverables/engine/run_carbon_balance_engine.py`) in the same GitHub repository.\n\n"
+        f"**Files currently present in `{BASE_DIR}`:** `{sorted(p.name for p in BASE_DIR.iterdir())}`\n\n"
+        "Please upload/push the entire `deliverables/` folder to GitHub alongside `app.py` and click **Reboot app**."
+    )
+    st.stop()
 
 CASE_A_JSON = ADVISOR_DIR / "upes_case_a_2024_25.json"
 CATALOGUE_CSV = ADVISOR_DIR / "mitigation_catalogue.csv"
