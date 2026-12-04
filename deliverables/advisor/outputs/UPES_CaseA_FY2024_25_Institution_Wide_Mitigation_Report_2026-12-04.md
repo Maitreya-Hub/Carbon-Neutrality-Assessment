@@ -30,7 +30,7 @@ For dataset 'UPES_CaseA_FY2024_25_Institution_Wide' (FY2024-25, UPES Institution
 ## 3. Implementation Packages by Lead Time (`Cumulative Sequential Rollout`)
 | Package | Lead Time | Measures Included | Package Cut (Low / Central / High `tCO2e/yr`) | Cumulative Cut (Central) | Residual After Package (`tCO2e/yr`) |
 | :--- | :---: | :--- | :---: | ---: | ---: |
-| **Quick_Win** | < 1 year | `A-03, A-09, A-08b, A-10, A-04a` | 570.18 / **1,163.37** / 1,497.81 | 1,163.37 | 7,107.63 |
+| **Quick_Win** | < 1 year | `A-03, A-09, A-08b, A-10, A-04a` | 570.18 / **1,163.37** / 1,497.82 | 1,163.37 | 7,107.63 |
 | **Medium** | 1-5 years | `A-02, A-07b, A-01, A-05, A-08a, A-07a, A-04b, A-06` | 3,160.03 / **4,495.33** / 4,756.99 | 5,658.70 | 2,612.30 |
 | **Long_Term** | > 5 years | `None quantified` | 0.00 / **0.00** / 0.00 | 5,658.70 | 2,612.30 |
 
